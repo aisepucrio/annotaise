@@ -1,8 +1,10 @@
+
 from item.models import Item
-from labeling.models import Labeling
+from labeling.models import Labeling, LabelingElement
 from user.models import UserGroup
 from ..models import Answer
 from .llm_tiebreak import run_llm_tiebreak_decision
+from django.contrib.auth import get_user_model
 from django.db.models import Q
 from django.db import transaction
 
@@ -28,7 +30,6 @@ from typing import Callable, Optional
 LLM_TIEBREAK_USERNAME = "llm_tiebreak_bot"
 LLM_TIEBREAK_EMAIL = "llm_tiebreak_bot@annotaise.local"
 
-
 class NoGroupSlot(Exception):
     """Os slots restantes do item são de outros grupos; a reserva foi liberada."""
 
@@ -36,6 +37,38 @@ class NoGroupSlot(Exception):
 @dataclass
 class SubmitResult:
     decision_warning: Optional[str] = None
+
+def _get_or_create_llm_tiebreak_user():
+    User = get_user_model()
+    username = "llm_tiebreak_bot"
+    email = "llm_tiebreak_bot@annotaise.local"
+
+    user = User.objects.filter(username=username).first()
+    if user:
+        return user
+
+    user = User.objects.filter(email__iexact=email).first()
+    if user:
+        if not user.username:
+            user.username = username
+            user.save(update_fields=["username"])
+        return user
+
+    user = User.objects.create(
+        username=username,
+        email=email,
+        first_name="LLM",
+        last_name="TieBreak",
+        account_type="standard",
+        is_active=True,
+        onboarding_status="active",
+    )
+    user.set_unusable_password()
+    user.save(update_fields=["password"])
+
+    return user
+
+
 
 def submit_answer(
     *,
@@ -121,6 +154,26 @@ def _resolve_vote_winner(self, decision_dict):
             tied = True
     return (winner is not None) and (not tied), winner
 
+def _get_contexts(labeling, answer_payload):
+    context_elements = LabelingElement.objects.filter(
+        labeling_section__labeling=labeling,
+        question_type=LabelingElement.QuestionType.CONTEXT,
+    )
+
+    contexts = []
+
+    for element in context_elements:
+        value = answer_payload.get(str(element.id))
+
+        contexts.append({
+            "context_type": element.context_type,
+            "label": element.text or element.column_name,
+            "value": value,
+        })
+
+    return contexts
+
+
 def _register_decision(item, labeling, decisive_answer):
     decisive_element = labeling.decisive_question
     votes = item.decision_payload or {}
@@ -128,9 +181,17 @@ def _register_decision(item, labeling, decisive_answer):
     item.decision_payload = votes
     fields = {"decision_payload"}
     warning = None
+    answers = Answer.objects.for_item(item.id)
+    answer = answers.first()
 
-    if labeling.users_per_item <= Answer.objects.for_item(item.id).count():
-        has_winner, winner = _resolve_vote_winner(votes)
+    contexts = _get_contexts(
+        labeling,
+        answer_payload=answer.answer_payload if answer else {},
+    )
+
+    if labeling.users_per_item <= answers.count():
+        has_winner, winner = _resolve_vote_winner(votes, decision_dict=votes)
+
         if has_winner:
             _finish_item(item, fields, source="human", value=winner)
         elif (
@@ -139,7 +200,42 @@ def _register_decision(item, labeling, decisive_answer):
         ):
             # TODO: IO externo dentro do atomic e do select_for_update.
             # Mover para transaction.on_commit em PR separado.
-            warning = run_llm_tiebreak_decision(item, labeling, decisive_element, votes, fields)
+
+            result = run_llm_tiebreak_decision(labeling_guide=labeling.guide, question_text=labeling.decisive_question.text, options=decisive_answer,
+            contexts=contexts)
+            #tratamento dos resultados 
+            item.llm_tiebreak_attempted = True
+            fields.add("llm_tiebreak_attempted")
+
+            if isinstance(result, dict):
+                llm_winner = result.get("winner")
+
+                if llm_winner:
+                    llm_user = _get_or_create_llm_tiebreak_user()
+
+                    llm_answer_payload = {
+                        str(decisive_element.id): llm_winner
+                    }
+
+                    Answer.objects.create(
+                        item=item,
+                        labeling=labeling,
+                        answered_by=llm_user,
+                        answer_payload=llm_answer_payload,
+                    )
+
+                    votes[llm_winner] = votes.get(llm_winner, 0) + 1
+                    item.decision_payload = votes
+                    fields.add("decision_payload")
+
+                    _finish_item(
+                        item,
+                        fields,
+                        source="llm",
+                        value=llm_winner,
+                    )
+                else:
+                    warning = result.get("error_message")
 
     item.save(update_fields=list(fields))
     return warning
