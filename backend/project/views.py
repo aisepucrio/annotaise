@@ -1,14 +1,14 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 from .models import Project, ProjectMembership
 from .serializers import ProjectSerializer, ProjectMembershipSerializer, ProjectDashboardSerializer
 from rest_framework.response import Response
 from rest_framework import status
 from rest_framework.decorators import action
-from rest_framework.exceptions import PermissionDenied
-from user.permissions import IsAdminAccount, CanEditAccount
-from django.db.models import Count, Q
+from user.permissions import IsAdminAccount
 from .permissions import IsProjectOwnerPermission
+from .services.create_project import create_project
+from .services.ensure_owner_remains import ensure_owner_remains
+from .services.remove_member import remove_member
 from annotaise.pagination import StandardCursorPagination, paginated_response
 
 LLM_TIEBREAK_USERNAME = "llm_tiebreak_bot"
@@ -17,17 +17,14 @@ LLM_TIEBREAK_EMAIL = "llm_tiebreak_bot@annotaise.local"
 class ProjectViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectSerializer
     http_method_names = ['get', 'post', 'patch', 'delete']
-    
 
     def get_permissions(self):
-        if self.action in ["dashboard","create"]:
-            self.permission_classes =  [IsAdminAccount]
-        elif self.action in ["update", "partial_update", "destroy", "patch"]:
-            self.permission_classes =  [IsAdminAccount, IsProjectOwnerPermission]
+        if self.action in ["update", "partial_update", "destroy"]:
+            self.permission_classes = [IsAdminAccount, IsProjectOwnerPermission]
         else:
             self.permission_classes = [IsAdminAccount]
         return super().get_permissions()
-    
+
     def get_serializer_class(self):
         if self.action == "dashboard":
             return ProjectDashboardSerializer
@@ -35,33 +32,11 @@ class ProjectViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["get"], url_path="dashboard", pagination_class=StandardCursorPagination)
     def dashboard(self, request):
-        search = request.query_params.get("search")
         projects = (
             self.get_queryset()
-            .annotate(
-                labeling_users=Count("labelings__memberships__user", distinct=True),
-                finished_labelings=Count(
-                    "labelings__items",
-                    filter=Q(labelings__items__status="finished"),
-                    distinct=True,
-                ),
-                pending_labelings=Count(
-                    "labelings__items",
-                    filter=Q(labelings__items__status="pending"),
-                    distinct=True,
-                ),
-                late_labelings=Count(
-                    "labelings__items",
-                    filter=Q(labelings__items__status="late"),
-                    distinct=True,
-                ),
-            )
+            .with_dashboard_stats()
+            .search(request.query_params.get("search"))
         )
-
-        if search:
-            projects = projects.filter(
-                Q(name__icontains=search) | Q(description__icontains=search)
-            )
 
         def build_rows(page):
             return [{
@@ -76,25 +51,11 @@ class ProjectViewSet(viewsets.ModelViewSet):
         return paginated_response(self, projects, build_rows=build_rows)
 
     def get_queryset(self):
-        user = self.request.user
+        return Project.objects.for_member(self.request.user).prefetch_related('memberships__user')
 
-        qs = (Project.objects
-              .filter(memberships__user=user)
-              .prefetch_related('memberships__user')
-              .distinct())
-        
-        return qs
-        
-        
     def perform_create(self, serializer):
-        project = serializer.save(created_by=self.request.user)
-    
-        ProjectMembership.objects.get_or_create(
-            project=project, user=self.request.user, defaults={"role": "owner"}
-        )
-        return project
-    
-    
+        serializer.instance = create_project(created_by=self.request.user, **serializer.validated_data)
+
 
 class ProjectMembershipViewSet(viewsets.ModelViewSet):
     serializer_class = ProjectMembershipSerializer
@@ -109,44 +70,24 @@ class ProjectMembershipViewSet(viewsets.ModelViewSet):
     pagination_class = StandardCursorPagination
 
     def get_permissions(self):
-        if self.action in ["update", "partial_update", "destroy", "patch","create"]:
+        if self.action in ["update", "partial_update", "destroy", "create"]:
             self.permission_classes = [IsAdminAccount, IsProjectOwnerPermission]
         else:
             self.permission_classes = [IsAdminAccount]
         return super().get_permissions()
-    
-    def destroy(self, request, *args, **kwargs):
-        instance = self.get_object()
-        if instance.role == ProjectMembership.RoleChoices.OWNER:
-            owner_count = ProjectMembership.objects.filter(
-                project=instance.project, role=ProjectMembership.RoleChoices.OWNER
-            ).count()
-            if owner_count <= 1:
-                instance.project.delete()
-                return Response(status=status.HTTP_204_NO_CONTENT)
-        self.perform_destroy(instance)
-        return Response(status=status.HTTP_204_NO_CONTENT)
 
+    def perform_update(self, serializer):
+        ensure_owner_remains(membership=serializer.instance, new_role=serializer.validated_data.get("role", serializer.instance.role))
+        serializer.save()
+
+    def destroy(self, request, *args, **kwargs):
+        remove_member(membership=self.get_object())
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
     def get_queryset(self):
         user = getattr(self.request, "user", None)
-        project_param = self.request.query_params.get("project")
-
         if not user or not getattr(user, "is_authenticated", False):
             return self.queryset.none()
 
-        if user.is_staff:
-            qs = self.queryset
-        else:
-            qs = (
-                self.queryset.filter(
-                    project__memberships__user=user,
-                    project__memberships__role=ProjectMembership.RoleChoices.OWNER,
-                )
-                .distinct()
-            )
-
-        if project_param and project_param.isdigit():
-            qs = qs.filter(project_id=project_param)
-
-        return qs
+        qs = self.queryset if user.is_staff else self.queryset.owned_by(user)
+        return qs.for_project(self.request.query_params.get("project"))
