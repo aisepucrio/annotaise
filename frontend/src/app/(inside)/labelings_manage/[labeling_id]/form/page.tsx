@@ -13,6 +13,7 @@ import { getApiErrorMessage } from '@/lib/getApiErrorMessage';
 import { AdminFormBuilder, normalizeAdminSections, sanitizeAdminSectionsForSave } from '@/components/context-question';
 import type { LabelingStructureSection } from '@/modules/labelings/labelingsTypes';
 import { useInvitationAssignmentOptionsQuery } from '@/modules/user/userQueries';
+import { useAutoSave, type SaveReason } from '@/lib/hooks/useAutoSave';
 
 type FormTabProps = {
   labelingId: number;
@@ -22,14 +23,11 @@ type FormTabProps = {
 };
 
 type FormType = 'main' | 'background';
-type SaveReason = 'manual' | 'auto';
 
 export type FormTabHandle = {
   save: () => void;
   isSaving: boolean;
 };
-
-const AUTO_SAVE_INTERVAL_MS = 30000;
 
 function findUntitledSectionIndex(sections: LabelingStructureSection[]): number {
   return sections.findIndex((section) => (section.title ?? '').trim() === '');
@@ -58,12 +56,36 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId, hasBackgr
   const saveMutation = useSaveLabelingStructureMutation();
 
   const allowContext = activeFormType === 'main' && !isFormOnly; //if is only a form, allowContext won't be "allowed" //therefore, we wont have "AddContext" button
-  const unsavedChangesRef = useRef({ hasChanges: false, version: 0 });
   const loadedSnapshotRef = useRef<string | null>(null);
-  const pendingSaveRef = useRef<Promise<boolean> | null>(null);
-  const saveCurrentStructureRef = useRef<(reason?: SaveReason) => Promise<boolean>>(async () => true);
   const sectionsRef = useRef(sections);
-  const lastAutoSaveErrorRef = useRef<string | null>(null);
+
+  const {
+    save: saveStructure,
+    markChanged,
+    hasChanges: hasUnsavedChanges,
+  } = useAutoSave({
+    save: async () => {
+      const payload = sanitizeAdminSectionsForSave(sectionsRef.current);
+      await saveMutation.mutateAsync({ id: labelingId, sections: payload, formType: activeFormType });
+    },
+    canSave: (reason: SaveReason) => {
+      if (Number.isNaN(labelingId)) {
+        toast.error(t('labelings.create.errors.invalidId'));
+        return false;
+      }
+      const untitledIndex = findUntitledSectionIndex(sectionsRef.current);
+      if (untitledIndex !== -1) {
+        if (reason === 'manual') {
+          toast.error(t('labelings.create.errors.sectionTitleRequired', { index: untitledIndex + 1 }));
+        }
+        return false;
+      }
+      return true;
+    },
+    getSuccessMessage: (reason: SaveReason) =>
+      reason === 'auto' ? t('labelings.create.success.formAutoSaved') : t('labelings.create.success.formSaved'),
+    getErrorMessage: (error: unknown) => getSaveErrorMessage(error, t),
+  });
 
   useEffect(() => {
     if (!hasBackgroundForm && activeFormType === 'background') {
@@ -81,90 +103,22 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId, hasBackgr
     }
 
     const snapshotKey = `${activeFormType}:${structureQuery.dataUpdatedAt}`;
-    if (loadedSnapshotRef.current === snapshotKey || unsavedChangesRef.current.hasChanges) {
+    if (loadedSnapshotRef.current === snapshotKey || hasUnsavedChanges()) {
       return;
     }
 
     setSections(normalizeAdminSections(structureQuery.data.structure, { allowContext, t }));
     loadedSnapshotRef.current = snapshotKey;
-  }, [activeFormType, allowContext, structureQuery.data?.structure, structureQuery.dataUpdatedAt, t]);
+  }, [activeFormType, allowContext, hasUnsavedChanges, structureQuery.data?.structure, structureQuery.dataUpdatedAt, t]);
 
   const columns = structureQuery.data?.columns ?? [];
 
-  const handleSaveStructure = useCallback(async (reason: SaveReason = 'manual'): Promise<boolean> => {
-    if (Number.isNaN(labelingId)) {
-      toast.error(t('labelings.create.errors.invalidId'));
-      return false;
-    }
-
-    if (reason === 'auto' && !unsavedChangesRef.current.hasChanges) {
-      return true;
-    }
-
-    const pendingSave = pendingSaveRef.current;
-    if (pendingSave) {
-      await pendingSave;
-      if (reason === 'auto' && !unsavedChangesRef.current.hasChanges) {
-        return true;
-      }
-    }
-
-    const untitledIndex = findUntitledSectionIndex(sectionsRef.current);
-    if (untitledIndex !== -1) {
-      if (reason === 'manual') {
-        toast.error(t('labelings.create.errors.sectionTitleRequired', { index: untitledIndex + 1 }));
-      }
-      return false;
-    }
-
-    const savedVersion = unsavedChangesRef.current.version;
-    const payload = sanitizeAdminSectionsForSave(sectionsRef.current);
-
-    const savePromise = (async () => {
-      try {
-        await saveMutation.mutateAsync({ id: labelingId, sections: payload, formType: activeFormType });
-
-        if (unsavedChangesRef.current.version === savedVersion) {
-          unsavedChangesRef.current.hasChanges = false;
-        }
-        lastAutoSaveErrorRef.current = null;
-
-        toast.success(
-          reason === 'auto' ? t('labelings.create.success.formAutoSaved') : t('labelings.create.success.formSaved')
-        );
-        return true;
-      } catch (error) {
-        const message = getSaveErrorMessage(error, t);
-        if (reason === 'manual' || lastAutoSaveErrorRef.current !== message) {
-          toast.error(message);
-        }
-        if (reason === 'auto') {
-          lastAutoSaveErrorRef.current = message;
-        }
-        return false;
-      }
-    })();
-
-    pendingSaveRef.current = savePromise;
-    const didSave = await savePromise;
-    if (pendingSaveRef.current === savePromise) {
-      pendingSaveRef.current = null;
-    }
-
-    return didSave;
-  }, [activeFormType, labelingId, saveMutation, t]);
-
-  useEffect(() => {
-    saveCurrentStructureRef.current = handleSaveStructure;
-  }, [handleSaveStructure]);
+  const handleSaveStructure = useCallback(() => saveStructure('manual'), [saveStructure]);
 
   const handleSectionsChange = useCallback((nextSections: LabelingStructureSection[]) => {
-    unsavedChangesRef.current = {
-      hasChanges: true,
-      version: unsavedChangesRef.current.version + 1,
-    };
+    markChanged();
     setSections(nextSections);
-  }, []);
+  }, [markChanged]);
 
   const handleFormTypeChange = useCallback(
     async (nextFormType: FormType) => {
@@ -172,14 +126,14 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId, hasBackgr
         return;
       }
 
-      if (unsavedChangesRef.current.hasChanges) {
+      if (hasUnsavedChanges()) {
         const untitledIndex = findUntitledSectionIndex(sectionsRef.current);
         if (untitledIndex !== -1) {
           toast.error(t('labelings.create.errors.sectionTitleRequired', { index: untitledIndex + 1 }));
           return;
         }
 
-        const didSave = await saveCurrentStructureRef.current('auto');
+        const didSave = await saveStructure('auto');
         if (!didSave) {
           return;
         }
@@ -187,26 +141,8 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId, hasBackgr
 
       setActiveFormType(nextFormType);
     },
-    [activeFormType, t]
+    [activeFormType, hasUnsavedChanges, saveStructure, t]
   );
-
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      if (unsavedChangesRef.current.hasChanges) {
-        void saveCurrentStructureRef.current('auto');
-      }
-    }, AUTO_SAVE_INTERVAL_MS);
-
-    return () => window.clearInterval(intervalId);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (unsavedChangesRef.current.hasChanges) {
-        void saveCurrentStructureRef.current('auto');
-      }
-    };
-  }, []);
 
   useEffect(() => {
     const handleSaveEvent = (event: Event) => {
