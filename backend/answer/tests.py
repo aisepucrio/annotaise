@@ -436,7 +436,7 @@ class LLMDecisionTieBreakTest(TestCase):
             format="json",
         )
 
-    @patch("answer.views.run_llm_tiebreak_decision")
+    @patch("answer.services.submit_answer.run_llm_tiebreak_decision")
     def test_llm_tiebreak_finishes_item_when_has_winner(self, mocked_llm):
         mocked_llm.return_value = {
             "winner": "yes",
@@ -478,7 +478,7 @@ class LLMDecisionTieBreakTest(TestCase):
             3,
         )
 
-    @patch("answer.views.run_llm_tiebreak_decision")
+    @patch("answer.services.submit_answer.run_llm_tiebreak_decision")
     def test_llm_tiebreak_runs_once_when_result_is_tie(self, mocked_llm):
         mocked_llm.return_value = {
             "winner": None,
