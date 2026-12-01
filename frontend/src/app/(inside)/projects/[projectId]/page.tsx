@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
+import axios from 'axios';
 import { toast } from 'sonner';
 import { Save } from 'lucide-react';
 import { useTranslations } from '@/i18n/use-translations';
@@ -164,6 +165,13 @@ export default function ProjectDetailsPage() {
     }
   };
 
+  const getMembershipErrorMessage = (error: unknown, fallback: string) => {
+    if (axios.isAxiosError(error) && error.response?.data?.code === 'LAST_PROJECT_OWNER') {
+      return t('projects.detail.lastOwnerError');
+    }
+    return getApiErrorMessage(error, fallback);
+  };
+
   const handleRoleChange = async (membership: ProjectMembership, nextRole: ProjectMembershipPayload['role']) => {
     if (membership.role === nextRole) return;
 
@@ -174,7 +182,7 @@ export default function ProjectDetailsPage() {
       });
       toast.success(t('projects.detail.roleUpdateSuccess'));
     } catch (error) {
-      toast.error(getApiErrorMessage(error, t('projects.detail.roleUpdateError')));
+      toast.error(getMembershipErrorMessage(error, t('projects.detail.roleUpdateError')));
     }
   };
 
@@ -183,7 +191,7 @@ export default function ProjectDetailsPage() {
       await deleteMembershipMutation.mutateAsync(membership.id);
       toast.success(t('projects.detail.removeMemberSuccess'));
     } catch (error) {
-      toast.error(getApiErrorMessage(error, t('projects.detail.removeMemberError')));
+      toast.error(getMembershipErrorMessage(error, t('projects.detail.removeMemberError')));
     }
   };
 

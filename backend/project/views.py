@@ -7,7 +7,7 @@ from rest_framework.decorators import action
 from user.permissions import IsAdminAccount
 from .permissions import IsProjectOwnerPermission
 from .services.projects import create_project
-from .services.memberships import remove_member
+from .services.memberships import ensure_owner_remains, remove_member
 from annotaise.pagination import StandardCursorPagination, paginated_response
 
 LLM_TIEBREAK_USERNAME = "llm_tiebreak_bot"
@@ -74,6 +74,10 @@ class ProjectMembershipViewSet(viewsets.ModelViewSet):
         else:
             self.permission_classes = [IsAdminAccount]
         return super().get_permissions()
+
+    def perform_update(self, serializer):
+        ensure_owner_remains(membership=serializer.instance, new_role=serializer.validated_data.get("role", serializer.instance.role))
+        serializer.save()
 
     def destroy(self, request, *args, **kwargs):
         remove_member(membership=self.get_object())
