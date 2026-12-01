@@ -2,6 +2,8 @@ from django.db import models
 from django.conf import settings
 from django.utils import timezone
 
+from .querysets import ProjectMembershipQuerySet, ProjectQuerySet
+
 class Project(models.Model):
     class status(models.TextChoices):
         PLANNING = "planning", "Planejamento"
@@ -14,6 +16,8 @@ class Project(models.Model):
     status = models.CharField(max_length=50, choices=status.choices, default=status.PLANNING)
     created_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, related_name="projects_created")
     created_at = models.DateTimeField(default=timezone.now)
+
+    objects = ProjectQuerySet.as_manager()
 
     class Meta:
         ordering = ["-created_at", "name"]
@@ -35,6 +39,8 @@ class ProjectMembership(models.Model):
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="project_memberships"
     )
     joined_at = models.DateTimeField(default=timezone.now)
+
+    objects = ProjectMembershipQuerySet.as_manager()
 
     class Meta:
         unique_together = ("project", "user")
