@@ -6,8 +6,8 @@ from rest_framework import status
 from rest_framework.decorators import action
 from user.permissions import IsAdminAccount
 from .permissions import IsProjectOwnerPermission
-from .services.create_project import create_project
-from .services.remove_member import remove_member
+from .services.projects import create_project
+from .services.memberships import remove_member
 from annotaise.pagination import StandardCursorPagination, paginated_response
 
 LLM_TIEBREAK_USERNAME = "llm_tiebreak_bot"
