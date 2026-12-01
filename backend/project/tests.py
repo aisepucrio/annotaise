@@ -509,18 +509,57 @@ class ProjectMembershipRulesTest(TestCase):
     def _detail_url(self, membership):
         return reverse("project-memberships-detail", args=[membership.id])
 
-    def test_removing_the_last_owner_deletes_the_project(self):
+    def test_removing_the_last_owner_is_blocked(self):
         today = timezone.now().date()
         labeling = Labeling.objects.create(
-            project=self.project, title="Fica sem projeto", created_by=self.owner, start_date=today, final_date=today
+            project=self.project, title="Continua no projeto", created_by=self.owner, start_date=today, final_date=today
         )
 
         response = self.client.delete(self._detail_url(self.owner_membership))
 
-        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
-        self.assertFalse(Project.objects.filter(id=self.project.id).exists())
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(response.data["code"], "LAST_PROJECT_OWNER")
+        self.assertTrue(Project.objects.filter(id=self.project.id).exists())
+        self.assertTrue(ProjectMembership.objects.filter(id=self.owner_membership.id).exists())
         labeling.refresh_from_db()
-        self.assertIsNone(labeling.project)
+        self.assertEqual(labeling.project, self.project)
+
+    def test_demoting_the_last_owner_is_blocked(self):
+        response = self.client.patch(
+            self._detail_url(self.owner_membership),
+            {"role": ProjectMembership.RoleChoices.VIEWER},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(response.data["code"], "LAST_PROJECT_OWNER")
+        self.owner_membership.refresh_from_db()
+        self.assertEqual(self.owner_membership.role, ProjectMembership.RoleChoices.OWNER)
+
+    def test_demoting_an_owner_works_when_another_owner_remains(self):
+        ProjectMembership.objects.create(
+            project=self.project, user=self.second_owner, role=ProjectMembership.RoleChoices.OWNER
+        )
+
+        response = self.client.patch(
+            self._detail_url(self.owner_membership),
+            {"role": ProjectMembership.RoleChoices.VIEWER},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.owner_membership.refresh_from_db()
+        self.assertEqual(self.owner_membership.role, ProjectMembership.RoleChoices.VIEWER)
+
+    def test_removing_a_non_owner_member_works(self):
+        viewer = ProjectMembership.objects.create(
+            project=self.project, user=self.second_owner, role=ProjectMembership.RoleChoices.VIEWER
+        )
+
+        response = self.client.delete(self._detail_url(viewer))
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(ProjectMembership.objects.filter(id=viewer.id).exists())
 
     def test_removing_an_owner_keeps_the_project_when_another_owner_remains(self):
         ProjectMembership.objects.create(

@@ -7,6 +7,7 @@ from rest_framework.decorators import action
 from user.permissions import IsAdminAccount
 from .permissions import IsProjectOwnerPermission
 from .services.create_project import create_project
+from .services.ensure_owner_remains import ensure_owner_remains
 from .services.remove_member import remove_member
 from annotaise.pagination import StandardCursorPagination, paginated_response
 
@@ -74,6 +75,10 @@ class ProjectMembershipViewSet(viewsets.ModelViewSet):
         else:
             self.permission_classes = [IsAdminAccount]
         return super().get_permissions()
+
+    def perform_update(self, serializer):
+        ensure_owner_remains(membership=serializer.instance, new_role=serializer.validated_data.get("role", serializer.instance.role))
+        serializer.save()
 
     def destroy(self, request, *args, **kwargs):
         remove_member(membership=self.get_object())
