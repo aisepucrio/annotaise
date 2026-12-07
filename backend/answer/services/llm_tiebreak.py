@@ -1,16 +1,8 @@
-from collections import Counter
 from datetime import datetime, timezone
 
 from django.views.decorators.debug import sensitive_variables
 
-from . import llm_clients
-from .llm_prompt import (
-    UnsupportedContext,
-    build_prompt,
-    format_contexts,
-    normalized_options,
-    parse_vote,
-)
+from . import llm_clients, tiebreak_graph
 
 OLLAMA_MODELS_CODE = [
     "qwen3-coder:30b",
@@ -27,9 +19,7 @@ OLLAMA_MODELS_GENERAL = [
 
 BYOK_MODEL_POOL = "byok"
 
-NO_VALID_OPTIONS = ("NO_VALID_OPTIONS", "Não há opções válidas para a pergunta decisiva.")
-
-_MAX_ERROR_LENGTH = 500
+NO_VALID_OPTIONS = tiebreak_graph.NO_VALID_OPTIONS
 
 
 def tiebreak_result(*, model_pool, models_used=(), models=(), vote_count=None, error=None, error_message=None):
@@ -86,47 +76,30 @@ def run_llm_tiebreak_decision_byok(*, provider, api_key, labeling_guide, questio
 
 @sensitive_variables("secret")
 def _vote(*, model_pool, models, ask, labeling_guide, question_text, options, contexts, secret=None):
-    options_by_key = normalized_options(options)
-    if not options_by_key:
-        code, message = NO_VALID_OPTIONS
-        return tiebreak_result(model_pool=model_pool, error=code, error_message=message)
-
-    try:
-        contexts_text = format_contexts(contexts)
-    except UnsupportedContext as exc:
-        return tiebreak_result(
-            model_pool=model_pool, models_used=models, error=exc.code, error_message=exc.message
-        )
-
-    prompt = build_prompt(labeling_guide, contexts_text, question_text, list(options_by_key.values()))
-
-    model_results = [_ask_model(model, prompt, ask, options_by_key, secret) for model in models]
-    votes = Counter(result["vote"] for result in model_results if result["vote"])
-
-    return tiebreak_result(
-        model_pool=model_pool, models_used=models, models=model_results, vote_count=votes
+    final = tiebreak_graph.run(
+        models=models,
+        ask=ask,
+        secret=secret,
+        labeling_guide=labeling_guide,
+        question_text=question_text,
+        options=options,
+        contexts=contexts,
     )
 
+    if final.get("error"):
+        return tiebreak_result(
+            model_pool=model_pool,
+            models_used=final.get("models_used", []),
+            error=final["error"],
+            error_message=final.get("error_message"),
+        )
 
-@sensitive_variables("secret")
-def _ask_model(model_name, prompt, ask, options_by_key, secret):
-    try:
-        raw_response = ask(model_name, prompt)
-    except Exception as exc:
-        return {
-            "model": model_name,
-            "status": "error",
-            "vote": None,
-            "error": _redact(str(exc), secret),
-        }
-
-    vote = parse_vote(raw_response, options_by_key)
-    return {
-        "model": model_name,
-        "status": "ok" if vote else "invalid_vote",
-        "vote": vote,
-        "raw_response": str(raw_response).strip() if raw_response is not None else "",
-    }
+    return tiebreak_result(
+        model_pool=model_pool,
+        models_used=final["models_used"],
+        models=final["ordered_results"],
+        vote_count=final["vote_count"],
+    )
 
 
 def _ollama_models_for(contexts):
@@ -148,8 +121,3 @@ def _winner_from_votes(vote_count):
         return top_options[0], False
     return None, True
 
-
-def _redact(text, secret):
-    if secret:
-        text = text.replace(secret, "[REDACTED]")
-    return text[:_MAX_ERROR_LENGTH]

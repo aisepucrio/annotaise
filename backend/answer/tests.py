@@ -919,6 +919,57 @@ class LLMTiebreakVotingTest(TestCase):
         self.assertEqual(result["error"], "UNSUPPORTED_VIDEO_CONTEXT")
         mocked_generate.assert_not_called()
 
+    @patch("answer.services.llm_clients.ollama_generate")
+    def test_no_valid_options_stops_the_graph_before_any_model(self, mocked_generate):
+        from answer.services.llm_tiebreak import run_llm_tiebreak_decision
+
+        result = run_llm_tiebreak_decision(**{**self.QUESTION, "options": ["", "  "]})
+
+        self.assertEqual(result["error"], "NO_VALID_OPTIONS")
+        self.assertEqual(result["models_used"], [])
+        mocked_generate.assert_not_called()
+
+    @patch.dict("os.environ", {"LLM_TIEBREAK_MAX_CONCURRENCY": "4"})
+    @patch("answer.services.llm_clients.ollama_generate")
+    def test_parallel_models_keep_the_model_order(self, mocked_generate):
+        import time
+
+        from answer.services.llm_tiebreak import OLLAMA_MODELS_GENERAL, run_llm_tiebreak_decision
+
+        # O primeiro modelo é o mais lento, termina por último.
+        delays = {model: 0.05 * (len(OLLAMA_MODELS_GENERAL) - i) for i, model in enumerate(OLLAMA_MODELS_GENERAL)}
+
+        def slow_generate(model, prompt):
+            time.sleep(delays[model])
+            return "yes"
+
+        mocked_generate.side_effect = slow_generate
+
+        result = run_llm_tiebreak_decision(**self.QUESTION)
+
+        self.assertEqual([m["model"] for m in result["models"]], OLLAMA_MODELS_GENERAL)
+        self.assertEqual(result["vote_count"], {"yes": len(OLLAMA_MODELS_GENERAL)})
+
+    @patch("answer.services.llm_clients.cloud_completion")
+    def test_api_key_never_enters_the_graph_state(self, mocked_completion):
+        from answer.services import tiebreak_graph
+
+        secret = "sk-fora-do-estado"
+        mocked_completion.return_value = "no"
+
+        final = tiebreak_graph.run(
+            models=["openai/gpt-4o-mini"],
+            ask=lambda model, prompt: mocked_completion(model, secret, prompt),
+            secret=secret,
+            labeling_guide="Guia",
+            question_text="Aceitar?",
+            options=["yes", "no"],
+            contexts=[],
+        )
+
+        self.assertEqual(final["vote_count"], {"no": 1})
+        self.assertNotIn(secret, str(final))
+
 
 class ExportRankingAnswerTest(TestCase):
     """A ranking answer is a list of column names, and the export must keep that order."""
