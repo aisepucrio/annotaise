@@ -21,7 +21,7 @@ import { getApiErrorMessage } from '@/lib/getApiErrorMessage';
 
 import { useLabelingDashboardEditQuery } from '@/modules/labelings/labelingQueries';
 import { useProjectDashboardQuery, useProjectQuery } from '@/modules/projects/projectsQueries';
-import type { CreateLabelingWithCsvPayload } from '@/modules/labelings/labelingTypes';
+import type { CreateLabelingWithCsvPayload } from '@/modules/labelings/labelingsTypes';
 import { useCreateLabelingWithCsvMutation, useAssignLabelingToProjectMutation } from '@/modules/labelings/labelingMutations';
 import { useCreateProjectMutation } from '@/modules/projects/projectsMutations';
 import type { ProjectPayload } from '@/modules/projects/projectsTypes';
@@ -237,7 +237,6 @@ if (showProjects) {
             labelings_done={project.finished_labelings}
             labelings_pending={project.pending_labelings}
             labelings_late={project.late_labelings}
-            onManage={() => router.push(`/projects/${project.id}`)}
           />
         </GridItemCard>
       </DroppableProject>

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import type { TranslateFn } from '@/i18n/types';
-import type { AnswerResponse, QuestionRangeDTO } from '@/modules/labelings/labelingTypes';
+import type { AnswerResponse, QuestionRangeDTO } from '@/modules/labelings/labelingsTypes';
 
 export type SummaryStats = {
   min: number;

@@ -3,13 +3,13 @@
 import { useCallback, useEffect, useMemo, useImperativeHandle, forwardRef, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { toast } from 'sonner';
-import TwoOptionSelector from '../TwoOptionSelector';
+import SegmentedSelector from '../SegmentedSelector';
 import { useTranslations } from '@/i18n/use-translations';
 import { useLabelingHeaderQuery, useLabelingStructureQueryByType } from '@/modules/labelings/manage/labelingManagerQueries';
 import { useSaveLabelingStructureMutation } from '@/modules/labelings/manage/labelingManagerMutations';
 import { getApiErrorMessage } from '@/lib/getApiErrorMessage';
 import { AdminFormBuilder, normalizeAdminSections, sanitizeAdminSectionsForSave } from '@/components/context-question';
-import type { LabelingStructureSection } from '@/modules/labelings/labelingTypes';
+import type { LabelingStructureSection } from '@/modules/labelings/labelingsTypes';
 import { useInvitationAssignmentOptionsQuery } from '@/modules/user/userQueries';
 
 type FormTabProps = {
@@ -203,7 +203,7 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId, hasBackgr
     <div className="mx-auto w-[80%]">
       {hasBackgroundForm ? (
         <div className="mx-auto mt-2">
-          <TwoOptionSelector
+          <SegmentedSelector
             value={activeFormType}
             onChange={(nextFormType) => void handleFormTypeChange(nextFormType)}
             ariaLabel={t('labelings.create.formType.ariaLabel')}

@@ -21,7 +21,7 @@ import {
   fetchMyBackgroundAnswer,
   submitBackgroundAnswer,
 } from '@/modules/labelings/labelingService';
-import type { LabelingStructureSection } from '@/modules/labelings/labelingTypes';
+import type { LabelingStructureSection } from '@/modules/labelings/labelingsTypes';
 
 export default function LabelingBackgroundPage() {
   const { t } = useTranslations();

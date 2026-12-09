@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { createLabeling, importLabelingItemsCsv, assignLabelingToProject } from './labelingService';
-import type { CreateLabelingWithCsvPayload, LabelingPayload } from './labelingTypes';
+import type { CreateLabelingWithCsvPayload, LabelingPayload } from './labelingsTypes';
 
 
 export function useCreateLabelingMutation() {

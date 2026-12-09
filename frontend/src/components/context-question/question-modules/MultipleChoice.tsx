@@ -14,7 +14,7 @@ import type {
   LabelingAgreementQuestionSummary,
   LabelingStructureElement,
   MultipleChoiceItemDTO,
-} from '@/modules/labelings/labelingTypes';
+} from '@/modules/labelings/labelingsTypes';
 import type {
   AdminQuestionModuleProps,
   QuestionDataType,

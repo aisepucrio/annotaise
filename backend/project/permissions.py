@@ -7,7 +7,7 @@ class IsProjectOwnerPermission(BasePermission):
 
     def has_permission(self, request, view):
 
-        if view.action in ["create","list"]:
+        if view.action == "create":
             project_id = request.data.get("project")
             
             return ProjectMembership.objects.filter(
@@ -21,7 +21,7 @@ class IsProjectOwnerPermission(BasePermission):
         project = self._get_project_from_obj(obj)
         if project is None:
             return False
-        return project.memberships.filter(user=request.user, role="owner").exists()
+        return project.memberships.filter(user=request.user, role=ProjectMembership.RoleChoices.OWNER).exists()
 
     def _get_project_from_obj(self, obj):
         """

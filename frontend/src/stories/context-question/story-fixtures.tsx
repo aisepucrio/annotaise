@@ -9,7 +9,7 @@ import {
   UserLabelingQuestionWrapper,
 } from '@/components/context-question';
 import type { ContextDataType, QuestionDataType } from '@/components/context-question/types';
-import type { AnswerResponse, LabelingAgreementQuestionSummary, LabelingStructureElement } from '@/modules/labelings/labelingTypes';
+import type { AnswerResponse, LabelingAgreementQuestionSummary, LabelingStructureElement } from '@/modules/labelings/labelingsTypes';
 
 export const contextStoryColumns = ['value', 'title', 'media_url'];
 
@@ -359,6 +359,7 @@ function questionLabel(dataType: QuestionDataType): string {
     'linear-scale': 'Linear scale',
     'multiple-choice': 'Multiple choice',
     email: 'Email',
+    ranking: 'Ranking',
   };
   return labels[dataType];
 }

@@ -6,7 +6,7 @@ import {
   AdminFormQuestionWrapper,
   AdminFormSectionWrapper,
 } from '@/components/context-question';
-import type { LabelingStructureElement, LabelingStructureSection } from '@/modules/labelings/labelingTypes';
+import type { LabelingStructureElement, LabelingStructureSection } from '@/modules/labelings/labelingsTypes';
 import { contextStoryColumns, createContextElement, createQuestionElement, StoryPanel } from '../story-fixtures';
 
 const meta = {

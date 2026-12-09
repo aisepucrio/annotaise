@@ -9,16 +9,20 @@ import {
   fetchLabelingAnswers,
   fetchLabelingElements,
   fetchLabelingAgreementSummary,
+  fetchLabelingAIConfig,
+  fetchAICredentials,
+  fetchLabelingReliability,
 } from '../labelingService';
 import { fetchProject } from '@/modules/projects/projectService';
 import { fetchUsers } from '@/modules/user/userService';
 import type {
   AnswerResponse,
   LabelingAgreementSummary,
+  LabelingReliabilityReport,
   LabelingMembershipDashboard,
   LabelingStructureSection,
   LabelingElementSummary,
-} from '@/modules/labelings/labelingTypes';
+} from '@/modules/labelings/labelingsTypes';
 
 export function useLabelingHeaderQuery(labelingId: number) {
   const enabled = !Number.isNaN(labelingId);
@@ -142,6 +146,16 @@ export function useLabelingAgreementSummaryQuery(labelingId: number, minAgreemen
   });
 }
 
+export function useLabelingReliabilityQuery(labelingId: number, shouldFetch = true) {
+  const enabled = !Number.isNaN(labelingId) && shouldFetch;
+
+  return useQuery({
+    queryKey: ['labelings', labelingId, 'reliability'],
+    enabled,
+    queryFn: async (): Promise<LabelingReliabilityReport> => fetchLabelingReliability(labelingId),
+  });
+}
+
 export function useLabelingDecisionQuestionsQuery(labelingId: number) {
   const enabled = !Number.isNaN(labelingId);
 
@@ -150,5 +164,26 @@ export function useLabelingDecisionQuestionsQuery(labelingId: number) {
     enabled,
     queryFn: () => fetchLabelingElements(labelingId, { type: 'multiple_choice' }),
     select: (questions: LabelingElementSummary[]) => [...questions].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
+  });
+}
+
+// Utilizada para saber qual credencial de IA o labeling usa (aba Decisão)
+export function useLabelingAIConfigQuery(labelingId: number, shouldFetch = true) {
+  const enabled = !Number.isNaN(labelingId) && shouldFetch;
+
+  return useQuery({
+    queryKey: ['labelings', labelingId, 'ai-config'],
+    enabled,
+    queryFn: () => fetchLabelingAIConfig(labelingId),
+  });
+}
+
+// Utilizada para listar a biblioteca de chaves de IA do usuário logado.
+// Não depende do labeling: a mesma chave serve para várias rotulações.
+export function useAICredentialsQuery(shouldFetch = true) {
+  return useQuery({
+    queryKey: ['ai-credentials'],
+    enabled: shouldFetch,
+    queryFn: fetchAICredentials,
   });
 }
