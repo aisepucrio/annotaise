@@ -388,6 +388,44 @@ O preço, que precisa estar documentado para quem mexer:
 Se algum dia esse `GET` precisar ser cacheável ou servido por réplica de leitura,
 esta é a primeira coisa a sair.
 
+### 5.9 Erros de domínio
+
+O serviço lança **exceção do DRF**, e o handler padrão do DRF a converte em
+resposta HTTP. A view **não** captura exceção de domínio para montar `Response`:
+se ela fizer isso, volta a decidir status e mensagem, que são regra de domínio.
+
+```python
+# answer/services/exceptions.py
+from rest_framework.exceptions import APIException
+
+class ItemAlreadyFinished(APIException):
+    status_code = 403
+    default_detail = {
+        "detail": "Esse item já foi finalizado e não pode mais receber respostas.",
+        "code": "ITEM_FINALIZADO",
+    }
+```
+
+- **Corpo da resposta:** sempre `{"detail": "<mensagem em PT>", "code": "<CONSTANTE>"}`.
+  O frontend usa o `code` para decidir o que fazer (`ROTULACAO_FINALIZADA`,
+  `NO_GROUP_SLOT` em `labelings/[labeling_id]/answer/page.tsx`).
+- **`default_detail` precisa ser um dict.** Quando é uma string, o DRF devolve só
+  `{"detail": ...}` e o `code` se perde.
+- **400 de entrada inválida:** use `ValidationError(detail={...})`, como em
+  `labeling/services/agreement.py`. Para 403/404/409 de regra de negócio, crie uma
+  subclasse de `APIException` com o `status_code` correspondente.
+- **Onde ficam:** em `<app>/services/exceptions.py`. Uma exceção lançada por mais de
+  um app (ex.: `ROTULACAO_FINALIZADA`, hoje lançada em `answer` e `item`) vai para
+  `common/exceptions.py`.
+- **O que não fazer:**
+  - herdar de `Exception` puro e traduzir na view com `try/except → Response`;
+  - criar uma hierarquia paralela (`AnswerRejected` + `_rejected()`) por app.
+- **IO externo que falha** (LLM, download de imagem) **não** vira exceção: o
+  serviço registra o erro como dado (`{"status": "error", ...}`) e segue em frente,
+  porque a falha de um modelo não deve derrubar a resposta.
+- **`except Exception`** só é aceito em volta de IO externo. Ao redor de lógica do
+  domínio, esconde bug.
+
 ---
 
 ## 6. Frontend: o padrão já existe, mantenha
@@ -501,6 +539,8 @@ migra quando for tocado. Não é aceitável adicionar lógica de domínio nova e
 - [ ] Escrita multi-model vive em `services/`, com um `atomic` na entrada.
 - [ ] IO externo (e-mail, LLM, HTTP) fora do bloco atômico, via `on_commit`.
 - [ ] Autorização em `permissions.py`, não no corpo da view nem no serviço.
+- [ ] Erro de domínio é exceção do DRF com `{detail, code}`; a view não faz
+      `try/except → Response` (ver 5.9).
 - [ ] Listagem nova: ordenação sem `__`, sem `NULL` (`Coalesce`), com desempate,
       e com teste de travessia de cursor.
 - [ ] `Count` sobre relação multivalorada usa `distinct=True`.
