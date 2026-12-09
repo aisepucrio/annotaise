@@ -1,3 +1,5 @@
+from annotaise.backend import answer
+
 from .models import Answer, BackgroundAnswer
 from item.models import ItemMembership, Item
 from user.models import UserGroup
@@ -193,22 +195,13 @@ class AnswerViewset(viewsets.ModelViewSet):
                 )
             decisive_answer = str(answer_value)
 
-        try:
-            result = submit_answer(
-                user=user,
-                item_id=item.id,
-                membership=request.item_membership,
-                create_answer=serializer.save,
-                decisive_answer=decisive_answer,
-            )
-        except NoGroupSlot:
-            return Response(
-                {
-                    "detail": "Os slots restantes deste item são reservados para outros grupos.",
-                    "code": "NO_GROUP_SLOT",
-                },
-                status=409,
-            )
+        result = submit_answer(
+            user=user,
+            item_id=item.id,
+            membership=request.item_membership,
+            create_answer=serializer.save,
+            decisive_answer=decisive_answer,
+        )
 
         data = dict(serializer.data)
         if result.decision_warning:
@@ -261,27 +254,13 @@ class AnonymousSubmitAnswerView(APIView):
         if not isinstance(answer_payload, dict):
             return Response({"answer_payload": "Formato inválido."}, status=400)
 
-        try:
-            answer = submit_anonymous_answer(
-                labeling=labeling,
-                item_id=request.data.get("item"),
-                answer_payload=answer_payload,
-            )
-        except LabelingFinished:
-            return Response(
-                {"detail": "Essa rotulação já foi finalizada", "code": "ROTULACAO_FINALIZADA"},
-                status=400,
-            )
-        except ItemNotFound:
-            return Response(
-                {"detail": "Item não encontrado para esta rotulação.", "item": "Item é obrigatório."},
-                status=400,
-            )
-        except ItemAlreadyFinished:
-            return Response(
-                {"detail": "Esse item já foi finalizado e não pode mais receber respostas."},
-                status=403,
-            )
+
+        answer = submit_anonymous_answer(
+            labeling=labeling,
+            item_id=request.data.get("item"),
+            answer_payload=answer_payload,
+        )
+
 
         return Response(
             {

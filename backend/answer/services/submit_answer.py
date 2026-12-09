@@ -1,24 +1,38 @@
 
+from annotaise.backend import answer, item
 from item.models import Item
-from labeling.models import Labeling, LabelingElement
+from labeling.models import Labeling, LabelingElement, LabelingSection
 from user.models import UserGroup
 from ..models import Answer
 from .llm_tiebreak import run_llm_tiebreak_decision
 from django.contrib.auth import get_user_model
 from django.db.models import Q
 from django.db import transaction
-
+from rest_framework.exceptions import APIException
 
 class LabelingFinished(Exception):
-    """A rotulação já foi finalizada."""
+    status_code = 400
+    default_detail = {
+        "detail" :     "A rotulação já foi finalizada.",
+        "code" : "ROTULACAO_FINALIZADA"
+    }
+
 
 
 class ItemNotFound(Exception):
-    """O item não existe ou não pertence a esta rotulação."""
+    status_code = 400
+    default_detail = {
+        "detail" :     "O item não existe ou não pertence a esta rotulação.",
+        "code" : "ITEM_NAO_ENCONTRADO"
+    }
 
 
 class ItemAlreadyFinished(Exception):
-    """O item já foi finalizado e não aceita mais respostas."""
+    status_code = 403
+    default_detail = {
+        "detail" :     "O item já foi finalizado e não aceita mais respostas.",
+        "code" : "ITEM_FINALIZADO"
+    }
 
 
 """Registro de uma resposta e propagação do efeito em item e rotulação."""
@@ -31,7 +45,12 @@ LLM_TIEBREAK_USERNAME = "llm_tiebreak_bot"
 LLM_TIEBREAK_EMAIL = "llm_tiebreak_bot@annotaise.local"
 
 class NoGroupSlot(Exception):
-    """Os slots restantes do item são de outros grupos; a reserva foi liberada."""
+    status_code = 409
+    default_detail = {
+        "detail" :     "Os slots restantes do item são de outros grupos; a reserva foi liberada.",
+        "code" : "SEM_VAGA_GRUPO"
+    }
+    
 
 
 @dataclass
@@ -95,7 +114,9 @@ def submit_answer(
             .get(id=item_id)
         )
         labeling = item.labeling
-
+        if item.status == "finished":
+            raise ItemAlreadyFinished()
+        
         slot_closed = not _has_open_group_slot(user, item, labeling)
         if slot_closed:
             membership.delete()
@@ -141,7 +162,7 @@ def _apply_answer_effects(item, labeling, decisive_answer):
         _finalize_labeling_if_complete(labeling)
     return None
 
-def _resolve_vote_winner(self, decision_dict):
+def _resolve_vote_winner(decision_dict):
     biggest = 0
     winner = None
     tied = False
@@ -155,19 +176,28 @@ def _resolve_vote_winner(self, decision_dict):
     return (winner is not None) and (not tied), winner
 
 def _get_contexts(labeling, answer_payload):
-    context_elements = LabelingElement.objects.filter(
-        labeling_section__labeling=labeling,
+    payload = item.payload if isinstance(item.payload, dict) else{}
+    context_elements = (LabelingElement.objects.filter(
+        labeling_section__labeling=item.labeling,
+        labeling_section__form_type = LabelingSection.FormType.MAIN,
         question_type=LabelingElement.QuestionType.CONTEXT,
+    )
+    .order_by("labeling_section__order", "order", "id")
     )
 
     contexts = []
 
     for element in context_elements:
-        value = answer_payload.get(str(element.id))
+        value = None
+        if element.column_name:
+            value = payload.get(element.column_name)
+        if value is None:
+            value = payload.get(str(element.id))
 
         contexts.append({
             "context_type": element.context_type,
-            "label": element.text or element.column_name,
+            "label": element.text or element.column_name or f"contexto_{element.id}",
+            "column_name": element.column_name,
             "value": value,
         })
 
@@ -182,7 +212,6 @@ def _register_decision(item, labeling, decisive_answer):
     fields = {"decision_payload"}
     warning = None
     answers = Answer.objects.for_item(item.id)
-    answer = answers.first()
 
     contexts = _get_contexts(
         labeling,
@@ -190,7 +219,7 @@ def _register_decision(item, labeling, decisive_answer):
     )
 
     if labeling.users_per_item <= answers.count():
-        has_winner, winner = _resolve_vote_winner(votes, decision_dict=votes)
+        has_winner, winner = _resolve_vote_winner(votes)
 
         if has_winner:
             _finish_item(item, fields, source="human", value=winner)
@@ -201,11 +230,14 @@ def _register_decision(item, labeling, decisive_answer):
             # TODO: IO externo dentro do atomic e do select_for_update.
             # Mover para transaction.on_commit em PR separado.
 
-            result = run_llm_tiebreak_decision(labeling_guide=labeling.guide, question_text=labeling.decisive_question.text, options=decisive_answer,
-            contexts=contexts)
+            result = run_llm_tiebreak_decision(labeling_guide=labeling.guide, 
+                                               question_text=labeling.decisive_question.text, 
+                                               options=list(decisive_element.multiple_choice_items.order_by("order", "id").values_list("text", flat=True)),
+                                               contexts=contexts)
             #tratamento dos resultados 
             item.llm_tiebreak_attempted = True
-            fields.add("llm_tiebreak_attempted")
+            item.llm_tiebreak_result = result
+            fields.update({"llm_tiebreak_attempted", "llm_tiebreak_result"})
 
             if isinstance(result, dict):
                 llm_winner = result.get("winner")
