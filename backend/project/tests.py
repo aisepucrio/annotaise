@@ -7,7 +7,8 @@ from django.utils import timezone
 
 from .models import Project, ProjectMembership
 from .serializers import ProjectSerializer, ProjectMembershipSerializer
-from labeling.models import Labeling, LabelingElement, LabelingSection
+from labeling.models import Labeling, LabelingElement, LabelingMembership, LabelingSection
+from item.models import Item
 
 class BaseSerializerTest(TestCase):
     def setUp(self):
@@ -416,3 +417,174 @@ class ProjectMembershipViewSetTest(TestCase):
                 project=self.project_one, user=self.new_user
             ).exists()
         )
+
+
+class ProjectDashboardTest(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.admin = User.objects.create_user(
+            username="dash_admin", password="pass123", email="dash_admin@example.com", account_type="admin"
+        )
+        self.annotator = User.objects.create_user(username="dash_annotator", password="pass123", email="dash_annotator@example.com")
+        self.bot = User.objects.create_user(
+            username="llm_tiebreak_bot", password="pass123", email="llm_tiebreak_bot@annotaise.local"
+        )
+
+        self.project = Project.objects.create(name="Clareza de commits", description="mensagens", created_by=self.admin)
+        self.other_project = Project.objects.create(name="Outro", description="nada a ver", created_by=self.admin)
+        for project in (self.project, self.other_project):
+            ProjectMembership.objects.create(project=project, user=self.admin, role=ProjectMembership.RoleChoices.OWNER)
+
+        today = timezone.now().date()
+        self.labeling = Labeling.objects.create(
+            project=self.project, title="Rotulacao", created_by=self.admin, start_date=today, final_date=today
+        )
+        for user in (self.admin, self.annotator, self.bot):
+            LabelingMembership.objects.create(labeling=self.labeling, user=user)
+        for row_index, item_status in enumerate(["finished", "finished", "pending", "in_progress"]):
+            Item.objects.create(labeling=self.labeling, payload={}, row_index=row_index, status=item_status)
+
+        self.client = APIClient()
+        self.client.force_authenticate(self.admin)
+        self.dashboard_url = reverse("projects-dashboard")
+
+    def _row(self, response, project):
+        return next(row for row in response.data["results"] if row["id"] == project.id)
+
+    def test_dashboard_counts_items_and_labeling_members_per_project(self):
+        response = self.client.get(self.dashboard_url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        row = self._row(response, self.project)
+        self.assertEqual(row["name"], "Clareza de commits")
+        self.assertEqual(row["labeling_users"], 3)
+        self.assertEqual(row["finished_labelings"], 2)
+        self.assertEqual(row["pending_labelings"], 1)
+        self.assertEqual(row["late_labelings"], 0)
+
+        empty_row = self._row(response, self.other_project)
+        self.assertEqual(
+            [empty_row["labeling_users"], empty_row["finished_labelings"], empty_row["pending_labelings"]],
+            [0, 0, 0],
+        )
+
+    def test_dashboard_search_matches_name_or_description(self):
+        by_name = self.client.get(self.dashboard_url, {"search": "commits"})
+        by_description = self.client.get(self.dashboard_url, {"search": "nada a ver"})
+
+        self.assertEqual([row["id"] for row in by_name.data["results"]], [self.project.id])
+        self.assertEqual([row["id"] for row in by_description.data["results"]], [self.other_project.id])
+
+    def test_dashboard_lists_only_projects_the_user_is_member_of(self):
+        outsider = get_user_model().objects.create_user(
+            username="dash_outsider", password="pass123", email="dash_outsider@example.com", account_type="admin"
+        )
+        self.client.force_authenticate(outsider)
+
+        response = self.client.get(self.dashboard_url)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.data["results"], [])
+
+
+class ProjectMembershipRulesTest(TestCase):
+    def setUp(self):
+        User = get_user_model()
+        self.owner = User.objects.create_user(
+            username="rules_owner", password="pass123", email="rules_owner@example.com", account_type="admin"
+        )
+        self.second_owner = User.objects.create_user(
+            username="rules_owner_2", password="pass123", email="rules_owner_2@example.com", account_type="admin"
+        )
+        self.bot = User.objects.create_user(
+            username="llm_tiebreak_bot", password="pass123", email="llm_tiebreak_bot@annotaise.local"
+        )
+        self.project = Project.objects.create(name="Projeto", created_by=self.owner)
+        self.owner_membership = ProjectMembership.objects.create(
+            project=self.project, user=self.owner, role=ProjectMembership.RoleChoices.OWNER
+        )
+        self.client = APIClient()
+        self.client.force_authenticate(self.owner)
+
+    def _detail_url(self, membership):
+        return reverse("project-memberships-detail", args=[membership.id])
+
+    def test_removing_the_last_owner_is_blocked(self):
+        today = timezone.now().date()
+        labeling = Labeling.objects.create(
+            project=self.project, title="Continua no projeto", created_by=self.owner, start_date=today, final_date=today
+        )
+
+        response = self.client.delete(self._detail_url(self.owner_membership))
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(response.data["code"], "LAST_PROJECT_OWNER")
+        self.assertTrue(Project.objects.filter(id=self.project.id).exists())
+        self.assertTrue(ProjectMembership.objects.filter(id=self.owner_membership.id).exists())
+        labeling.refresh_from_db()
+        self.assertEqual(labeling.project, self.project)
+
+    def test_demoting_the_last_owner_is_blocked(self):
+        response = self.client.patch(
+            self._detail_url(self.owner_membership),
+            {"role": ProjectMembership.RoleChoices.VIEWER},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(response.data["code"], "LAST_PROJECT_OWNER")
+        self.owner_membership.refresh_from_db()
+        self.assertEqual(self.owner_membership.role, ProjectMembership.RoleChoices.OWNER)
+
+    def test_demoting_an_owner_works_when_another_owner_remains(self):
+        ProjectMembership.objects.create(
+            project=self.project, user=self.second_owner, role=ProjectMembership.RoleChoices.OWNER
+        )
+
+        response = self.client.patch(
+            self._detail_url(self.owner_membership),
+            {"role": ProjectMembership.RoleChoices.VIEWER},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.owner_membership.refresh_from_db()
+        self.assertEqual(self.owner_membership.role, ProjectMembership.RoleChoices.VIEWER)
+
+    def test_removing_a_non_owner_member_works(self):
+        viewer = ProjectMembership.objects.create(
+            project=self.project, user=self.second_owner, role=ProjectMembership.RoleChoices.VIEWER
+        )
+
+        response = self.client.delete(self._detail_url(viewer))
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertFalse(ProjectMembership.objects.filter(id=viewer.id).exists())
+
+    def test_removing_an_owner_keeps_the_project_when_another_owner_remains(self):
+        ProjectMembership.objects.create(
+            project=self.project, user=self.second_owner, role=ProjectMembership.RoleChoices.OWNER
+        )
+
+        response = self.client.delete(self._detail_url(self.owner_membership))
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertTrue(Project.objects.filter(id=self.project.id).exists())
+        self.assertFalse(ProjectMembership.objects.filter(id=self.owner_membership.id).exists())
+
+    def test_tiebreak_bot_cannot_be_added_as_member(self):
+        response = self.client.post(
+            reverse("project-memberships-list"),
+            {"project": self.project.id, "user": self.bot.id, "role": ProjectMembership.RoleChoices.VIEWER},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertFalse(ProjectMembership.objects.filter(project=self.project, user=self.bot).exists())
+
+    def test_tiebreak_bot_is_hidden_from_member_list(self):
+        ProjectMembership.objects.create(project=self.project, user=self.bot, role=ProjectMembership.RoleChoices.VIEWER)
+
+        response = self.client.get(reverse("project-memberships-list"), {"project": self.project.id})
+
+        self.assertEqual([row["user"] for row in response.data["results"]], [self.owner.id])
