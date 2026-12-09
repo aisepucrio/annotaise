@@ -34,6 +34,8 @@ services:
       # sistema funciona normal). Trocá-la torna as chaves já salvas ilegíveis.
       AI_BYOK_ENCRYPTION_KEY: ${AI_BYOK_ENCRYPTION_KEY}
       BYOK_LLM_TIMEOUT_SECONDS: ${BYOK_LLM_TIMEOUT_SECONDS:-60}
+      # Quantos modelos o grafo de desempate (LangGraph) consulta ao mesmo tempo.
+      LLM_TIEBREAK_MAX_CONCURRENCY: ${LLM_TIEBREAK_MAX_CONCURRENCY:-1}
     extra_hosts:
       - "host.docker.internal:host-gateway"
 
