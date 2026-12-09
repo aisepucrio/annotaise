@@ -55,7 +55,7 @@ export default function InfiniteScroll({
       <div ref={sentinelRef} aria-hidden className="h-px w-full" />
 
       {isFetchingNextPage ? (
-        <span role="status" className="text-sm text-gray-500">
+        <span role="status" className="text-body text-gray-500">
           {t('pagination.loadingMore')}
         </span>
       ) : hasNextPage ? (
@@ -64,13 +64,13 @@ export default function InfiniteScroll({
         <button
           type="button"
           onClick={onLoadMore}
-          className="rounded-lg border border-gray-300 px-4 py-1.5 text-sm text-gray-700 transition-colors hover:bg-gray-100"
+          className="rounded-lg border border-gray-300 px-4 py-1.5 text-body font-medium text-gray-700 transition-colors hover:bg-gray-100"
         >
           {t('pagination.loadMore')}
         </button>
       ) : null}
 
-      <span className="text-sm text-gray-500">{summary}</span>
+      <span className="text-body text-gray-500">{summary}</span>
     </div>
   );
 }

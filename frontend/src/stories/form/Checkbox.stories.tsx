@@ -31,7 +31,7 @@ export const Playground: Story = {
     return (
       <div className="flex w-md items-center gap-2">
         <Checkbox {...args} checked={checked} onChange={setChecked} />
-        <label htmlFor={args.id} className="cursor-pointer text-sm text-metal-900">
+        <label htmlFor={args.id} className="cursor-pointer text-body text-metal-900">
           Aceito os termos
         </label>
       </div>
@@ -59,13 +59,13 @@ export const Shapes: Story = {
       <div className="flex w-md flex-col gap-3">
         <div className="flex items-center gap-2">
           <Checkbox id="checkbox-shape-circle" variant="circle" checked={circleChecked} onChange={setCircleChecked} />
-          <label htmlFor="checkbox-shape-circle" className="cursor-pointer text-sm text-metal-900">
+          <label htmlFor="checkbox-shape-circle" className="cursor-pointer text-body text-metal-900">
             Formato circular
           </label>
         </div>
         <div className="flex items-center gap-2">
           <Checkbox id="checkbox-shape-square" variant="square" checked={squareChecked} onChange={setSquareChecked} />
-          <label htmlFor="checkbox-shape-square" className="cursor-pointer text-sm text-metal-900">
+          <label htmlFor="checkbox-shape-square" className="cursor-pointer text-body text-metal-900">
             Formato quadrado
           </label>
         </div>
@@ -90,7 +90,7 @@ export const CustomColors: Story = {
           hoverColor="var(--green-blueberry)"
           checkedColor="var(--red-blueberry)"
         />
-        <label htmlFor="checkbox-custom-colors" className="cursor-pointer text-sm text-metal-900">
+        <label htmlFor="checkbox-custom-colors" className="cursor-pointer text-body text-metal-900">
           Hover verde e marcado vermelho
         </label>
       </div>
@@ -107,7 +107,7 @@ export const Disabled: Story = {
     return (
       <div className="flex w-md items-center gap-2">
         <Checkbox id="checkbox-disabled" checked onChange={() => {}} disabled />
-        <label htmlFor="checkbox-disabled" className="text-sm text-metal-500">
+        <label htmlFor="checkbox-disabled" className="text-body text-metal-500">
           Opção desabilitada
         </label>
       </div>

@@ -7,7 +7,7 @@ import { SummaryEmptyState, extractQuestionValues, formatAnswerValue, hasAnswerV
 // =+=+=+=+= FORM
 
 function AdminForm({ t }: AdminQuestionModuleProps) {
-  return <div className="text-xs text-gray-600">{t('labelings.create.questionType.text.noConfig')}</div>;
+  return <div className="text-caption text-gray-600">{t('labelings.create.questionType.text.noConfig')}</div>;
 }
 
 function getAdminQuestionPatch() {
@@ -103,7 +103,7 @@ function TextResponseList({ responses }: { responses: string[] }) {
             className="rounded-sm border border-gray-200 px-2 py-2"
             style={{ backgroundColor: 'var(--blueberry-700-25)' }}
           >
-            <p className="wrap-break-word whitespace-pre-wrap text-sm text-blueberry-900">{response}</p>
+            <p className="wrap-break-word whitespace-pre-wrap text-body text-blueberry-900">{response}</p>
           </li>
         ))}
       </ul>

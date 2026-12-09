@@ -5,7 +5,7 @@ the classes that compose them. **Color is not part of this system.** Supplements
 [section 6 of designpattern.MD](../designpattern.MD#6-frontend-o-padrão-já-existe-mantenha),
 which covers module architecture and infinite-scroll lists.
 
-New code is written this way; existing code is migrated when touched.
+All of `src/` follows it; new code is written this way.
 
 Files:
 
@@ -148,23 +148,14 @@ The occurrence count is from the state of the branch before migration started.
 
 ---
 
-## 4. Suggested adoption order
+## 4. Status
 
-Nothing breaks while migration is pending: tokens are additive and old classes
-keep working.
-
-1. ~~**`PageHeader`, `InnerPageHeader`, `Modal`, `GridItemCard`, `StatPill`** —
-   the five files that frame almost every screen.~~ ✓ done
-2. **`formFieldClasses.ts` + `FormFieldBase`** — label and error to `.t-label`
-   and `.t-error`.
-3. **Headings** — `<h*>` to use only `text-title-*`.
-4. **Screens**, as they are touched.
-
-Verification after each file:
+Migration is complete: every file under `src/` uses roles only. Keep it that
+way — this grep must stay empty:
 
 ```bash
 cd frontend
-grep -rnE "text-(xs|sm|base|lg|xl|[0-9]xl)\b|font-bold|text-\[" src/
+grep -rnE "text-(xs|sm|base|md|lg|xl|[0-9]xl)\b|font-(bold|normal|light|extrabold)|leading-|text-\[" src/
 ```
 
-A refactored file returns nothing from this grep.
+Anything it returns is a literal value that should be a role.

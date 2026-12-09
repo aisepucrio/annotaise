@@ -191,7 +191,7 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
               <button
                 type="button"
                 onClick={commitQuery}
-                className="flex w-full items-center gap-2 rounded-md px-1 py-1 text-left text-sm text-blueberry-700 hover:bg-blueberry-700-15"
+                className="flex w-full items-center gap-2 rounded-md px-1 py-1 text-left text-body text-blueberry-700 hover:bg-blueberry-700-15"
               >
                 <Plus className="h-4 w-4" />
                 {t('users.edit.groupsCreate', { name: normalizedQuery })}
@@ -199,9 +199,9 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
             )}
 
             {groupsLoading ? (
-              <p className="text-xs text-gray-500">{t('users.edit.groupsLoading')}</p>
+              <p className="text-caption text-gray-500">{t('users.edit.groupsLoading')}</p>
             ) : filteredGroups.length === 0 ? (
-              !canCreate && <p className="text-xs text-gray-500">{t('users.edit.groupsEmpty')}</p>
+              !canCreate && <p className="text-caption text-gray-500">{t('users.edit.groupsEmpty')}</p>
             ) : (
               filteredGroups.map((group) => {
                 const member = isCurrentMember(group.id);
@@ -216,9 +216,9 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
                       onChange={() => toggleGroup(group.id)}
                       variant="square"
                     />
-                    <label htmlFor={checkboxId} className="flex-1 truncate text-sm cursor-pointer text-gray-700">
+                    <label htmlFor={checkboxId} className="flex-1 truncate text-body cursor-pointer text-gray-700">
                       {group.name}
-                      {member && <span className="ml-2 text-xs text-gray-400">({t('users.edit.groupsMemberTag')})</span>}
+                      {member && <span className="ml-2 text-caption text-gray-400">({t('users.edit.groupsMemberTag')})</span>}
                     </label>
                   </div>
                 );
@@ -228,17 +228,17 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
         )}
       </div>
 
-      <p className="text-xs text-gray-400">{t('users.edit.groupsHelp')}</p>
+      <p className="t-helper text-gray-400">{t('users.edit.groupsHelp')}</p>
 
       {hasChips && (
         <div className="flex flex-wrap gap-2">
           {memberChipGroupIds.map((groupId) => (
             <span
               key={`member-${groupId}`}
-              className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-xs text-gray-700"
+              className="inline-flex items-center gap-1 rounded-full bg-gray-100 px-2 py-0.5 text-caption text-gray-700"
             >
               {groupNameById.get(groupId) ?? `#${groupId}`}
-              <span className="text-[10px] text-gray-400">({t('users.edit.groupsMemberTag')})</span>
+              <span className="text-caption text-gray-400">({t('users.edit.groupsMemberTag')})</span>
               <button
                 type="button"
                 onClick={() => toggleGroup(groupId)}
@@ -253,7 +253,7 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
           {selectedGroupIds.map((groupId) => (
             <span
               key={`add-${groupId}`}
-              className="inline-flex items-center gap-1 rounded-full bg-blueberry-700-15 px-2 py-0.5 text-xs text-blueberry-700"
+              className="inline-flex items-center gap-1 rounded-full bg-blueberry-700-15 px-2 py-0.5 text-caption text-blueberry-700"
             >
               {groupNameById.get(groupId) ?? `#${groupId}`}
               <button
@@ -270,10 +270,10 @@ export default function GroupSelector({ userId, value, onChange }: GroupSelector
           {newGroupNames.map((name) => (
             <span
               key={`new-${name}`}
-              className="inline-flex items-center gap-1 rounded-full bg-blueberry-700-15 px-2 py-0.5 text-xs text-blueberry-700"
+              className="inline-flex items-center gap-1 rounded-full bg-blueberry-700-15 px-2 py-0.5 text-caption text-blueberry-700"
             >
               {name}
-              <span className="text-[10px] text-blueberry-500">({t('users.edit.groupsNewTag')})</span>
+              <span className="text-caption text-blueberry-500">({t('users.edit.groupsNewTag')})</span>
               <button
                 type="button"
                 onClick={() => removeNewGroupName(name)}

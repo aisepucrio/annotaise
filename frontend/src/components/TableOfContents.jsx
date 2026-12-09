@@ -48,7 +48,7 @@ export default function TableOfContents({ items, title = 'On this page', ariaLab
       aria-label={ariaLabel}
       className="hidden border-l border-metal-100 pl-5 lg:sticky lg:top-0 lg:block lg:max-h-[calc(100vh-11rem)] lg:self-start lg:overflow-y-auto"
     >
-      <p className="mb-3 text-[0.7rem] font-bold uppercase tracking-wider text-metal-500">{title}</p>
+      <p className="mb-3 t-overline text-metal-500">{title}</p>
       <ul className="space-y-0.5">
         {items.map((heading) => (
           <li key={heading.id} style={{ paddingLeft: `${(heading.level - 2) * 14}px` }}>
@@ -56,7 +56,7 @@ export default function TableOfContents({ items, title = 'On this page', ariaLab
               href={`#${heading.id}`}
               onClick={(e) => goTo(e, heading.id)}
               aria-current={activeId === heading.id ? 'location' : undefined}
-              className={`-ml-px block border-l-2 py-1 pl-3 text-sm leading-snug transition-colors duration-150 ${
+              className={`-ml-px block border-l-2 py-1 pl-3 text-body transition-colors duration-150 ${
                 activeId === heading.id
                   ? 'border-blueberry-900 font-semibold text-blueberry-900'
                   : 'border-transparent text-metal-500 hover:text-blueberry-900'

@@ -566,7 +566,7 @@ export default function SectionWrapper({
         >
           <div className="flex items-start justify-between">
             <div className="-mt-9 mb-3 ml-2 inline-flex">
-              <span className="mt-8 rounded-t-md bg-blueberry-900 px-3 py-1 text-xs text-white shadow">{resolvedSectionLabel}</span>
+              <span className="mt-8 rounded-t-md bg-blueberry-900 px-3 py-1 text-caption text-white shadow">{resolvedSectionLabel}</span>
             </div>
 
             <div className="flex items-center gap-3">
@@ -599,7 +599,7 @@ export default function SectionWrapper({
           <div className="flex gap-5">
             <Input
               rows={2}
-              className="text-sm font-semibold text-blue-900"
+              className="text-body font-semibold text-blue-900"
               placeholder={t('labelings.create.section.titlePlaceholder')}
               value={section.title ?? ''}
               onChange={(event) => updateSection({ title: event.target.value })}

@@ -48,15 +48,15 @@ export default function LabelingGuidePage() {
 
         <div className=" bg-white p-4 ">
           {loading ? (
-            <p className="text-sm text-gray-600">{t('guide.loading')}</p>
+            <p className="text-body text-gray-600">{t('guide.loading')}</p>
           ) : error ? (
-            <p className="text-sm text-red-700">{error}</p>
+            <p className="text-body text-red-700">{error}</p>
           ) : guideText ? (
             <div className="prose prose-sm max-w-none text-gray-900">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{guideText}</ReactMarkdown>
             </div>
           ) : (
-            <p className="text-sm text-gray-600">{t('guide.noGuide')}</p>
+            <p className="text-body text-gray-600">{t('guide.noGuide')}</p>
           )}
         </div>
       </div>

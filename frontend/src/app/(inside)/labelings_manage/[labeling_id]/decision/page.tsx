@@ -65,18 +65,18 @@ function DecisionTab({ labelingId, decisiveQuestionId, onDecisiveQuestionChange 
   return (
     <div className="max-w-4xl mx-auto mt-6 space-y-6">
       <div className="rounded-xl border border-blue-100 bg-blue-50 px-6 py-5">
-        <h3 className="text-lg font-semibold text-blue-900">{t('labelings.create.decision.title')}</h3>
-        <p className="mt-2 text-sm text-gray-700">{t('labelings.create.decision.description')}</p>
-        <p className="mt-1 text-xs text-gray-600">{t('labelings.create.decision.help')}</p>
+        <h3 className="text-title-3 text-blue-900">{t('labelings.create.decision.title')}</h3>
+        <p className="mt-2 text-body text-gray-700">{t('labelings.create.decision.description')}</p>
+        <p className="mt-1 text-caption text-gray-600">{t('labelings.create.decision.help')}</p>
       </div>
 
       <div className="rounded-xl border border-gray-200 bg-white px-6 py-5">
         {isLoading ? (
-          <p className="text-sm text-gray-600">{t('labelings.create.decision.loading')}</p>
+          <p className="text-body text-gray-600">{t('labelings.create.decision.loading')}</p>
         ) : loadError ? (
-          <p className="text-sm text-red-600">{loadError}</p>
+          <p className="text-body text-red-600">{loadError}</p>
         ) : options.length === 0 ? (
-          <p className="text-sm text-gray-600">{t('labelings.create.decision.empty')}</p>
+          <p className="text-body text-gray-600">{t('labelings.create.decision.empty')}</p>
         ) : (
           <div className="flex flex-wrap items-end gap-3">
             <Select

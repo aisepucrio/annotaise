@@ -29,16 +29,16 @@ export default function IndividualUserCard({
     <div className="mt-1 flex justify-between items-end gap-3">
       <div className="flex flex-col">
         <div className="flex flex-col mb-12">
-          <span className="text-black font-semibold leading-tight max-w-40 break-words truncate flex items-center gap-2">
+          <span className="text-black font-semibold max-w-40 break-words truncate flex items-center gap-2">
             {name}
             {onboardingStatus === 'pending' ? (
-              <span className="rounded bg-orange-100 px-2 py-0.5 text-[10px] font-semibold uppercase text-orange-700">
+              <span className="rounded bg-orange-100 px-2 py-0.5 t-overline text-orange-700">
                 {t('users.status.pending')}
               </span>
             ) : null}
           </span>
 
-          <span className="text-gray-500 font-semibold leading-tight min-w-40 max-w-40 break-words truncate">{email}</span>
+          <span className="text-gray-500 font-semibold min-w-40 max-w-40 break-words truncate">{email}</span>
         </div>
 
         <Button icon={<UserCog size={20} strokeWidth={1.75} />} onClick={onManage} variant="normal" ariaLabel={t('users.manageAria')}>

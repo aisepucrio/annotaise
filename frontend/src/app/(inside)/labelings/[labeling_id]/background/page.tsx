@@ -143,16 +143,16 @@ export default function LabelingBackgroundPage() {
     <>
       <InnerPageHeader onBack={() => router.push('/labelings')}>
         <div>
-          <h1 className="text-lg font-semibold leading-tight">{labelingTitle || 'BACKGROUND'}</h1>
+          <h1 className="text-title-2">{labelingTitle || 'BACKGROUND'}</h1>
         </div>
       </InnerPageHeader>
 
       <div className="mt-4 min-h-[calc(100vh-10vh)]">
         <section className="rounded-xl bg-white p-4 h-full overflow-y-auto">
           {isLoading ? (
-            <p className="text-sm text-gray-600">{t('common.loading')}</p>
+            <p className="text-body text-gray-600">{t('common.loading')}</p>
           ) : orderedSections.length === 0 ? (
-            <p className="text-sm text-gray-600">{t('answer.background.empty')}</p>
+            <p className="text-body text-gray-600">{t('answer.background.empty')}</p>
           ) : currentSection ? (
             <div className="space-y-6">
               <UserLabelingSectionWrapper

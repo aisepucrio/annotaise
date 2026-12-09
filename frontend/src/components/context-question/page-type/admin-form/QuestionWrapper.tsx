@@ -41,11 +41,11 @@ export default function QuestionWrapper({
     <GridItemCard index={0} className="mb-2">
       <div data-actions-anchor="true" data-section-element-id={element.id}>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-blueberry-900">{t('labelings.create.question.title')}</h3>
+          <h3 className="text-title-4 text-blueberry-900">{t('labelings.create.question.title')}</h3>
 
           <div className="flex items-baseline gap-4">
             <div className="my-auto flex items-center gap-2">
-              <span className={`text-sm font-semibold transition-colors ${element.required ? 'text-blueberry-900' : 'text-gray-400'}`}>
+              <span className={`t-label transition-colors ${element.required ? 'text-blueberry-900' : 'text-gray-400'}`}>
                 {t('labelings.create.question.required')}
               </span>
               <label className="relative inline-flex cursor-pointer items-center">

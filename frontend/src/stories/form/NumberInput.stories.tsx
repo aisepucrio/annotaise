@@ -259,12 +259,12 @@ export const Controlled: StoryObj<typeof NumberInput> = {
       <div className="flex flex-col gap-6 w-96">
         <div>
           <NumberInput label="Valor simples" placeholder="Digite um número..." value={simpleValue} onChange={setSimpleValue} />
-          <p className="mt-2 text-xs text-metal-700">Valor atual: {String(simpleValue) || '(vazio)'}</p>
+          <p className="mt-2 text-caption text-metal-700">Valor atual: {String(simpleValue) || '(vazio)'}</p>
         </div>
 
         <div>
           <NumberInput label="Range controlado (0-10)" min={0} max={10} value={rangeValue} onChange={setRangeValue} autoValidate />
-          <p className="mt-2 text-xs text-metal-700">Valor atual: {String(rangeValue)}</p>
+          <p className="mt-2 text-caption text-metal-700">Valor atual: {String(rangeValue)}</p>
         </div>
       </div>
     );

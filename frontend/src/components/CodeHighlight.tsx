@@ -11,7 +11,7 @@ type CodeHighlightProps = {
 
 function CodeHighlight({ code, className = '' }: CodeHighlightProps) {
   const highlighted = hljs.highlightAuto(code ?? '');
-  const classes = ['overflow-x-auto rounded-md bg-slate-50 p-3 text-xs font-mono leading-relaxed text-gray-800', className]
+  const classes = ['overflow-x-auto rounded-md bg-slate-50 p-3 t-code text-gray-800', className]
     .filter(Boolean)
     .join(' ');
 

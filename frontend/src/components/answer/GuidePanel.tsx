@@ -26,7 +26,7 @@ export default function GuidePanel({ guideText, externalHref }: GuidePanelProps)
           <span
             role="button"
             tabIndex={0}
-            className="inline-flex items-center gap-1 text-sm text-primary underline underline-offset-2 cursor-pointer hover:opacity-80"
+            className="inline-flex items-center gap-1 text-body text-primary underline underline-offset-2 cursor-pointer hover:opacity-80"
             onClick={() => window.open(externalHref, '_blank', 'noopener,noreferrer')}
           >
             {t('answer.openNewTab')}
@@ -41,7 +41,7 @@ export default function GuidePanel({ guideText, externalHref }: GuidePanelProps)
             <ReactMarkdown remarkPlugins={[remarkGfm]}>{guideText}</ReactMarkdown>
           </div>
         ) : (
-          <p className="text-sm text-gray-600">{t('answer.noGuide')}</p>
+          <p className="text-body text-gray-600">{t('answer.noGuide')}</p>
         )}
       </div>
     </div>

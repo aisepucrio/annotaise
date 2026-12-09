@@ -94,7 +94,7 @@ function AgreementQuestionCard({
             </div>
           </div>
 
-          <div className="shrink-0 text-right text-xs text-gray-500">
+          <div className="shrink-0 text-right text-caption text-gray-500">
             {summary.allowMultiple
               ? t('labelings.create.answers.modal.itemAgreementMulti')
               : t('labelings.create.answers.modal.itemAgreementSingle')}
@@ -102,7 +102,7 @@ function AgreementQuestionCard({
         </div>
 
         {summary.options.length === 0 ? (
-          <p className="text-sm" style={{ color: BLUEBERRY_COLORS.textSoft }}>
+          <p className="text-body" style={{ color: BLUEBERRY_COLORS.textSoft }}>
             {t('labelings.create.answers.modal.itemAgreementNoAnswers')}
           </p>
         ) : (
@@ -113,7 +113,7 @@ function AgreementQuestionCard({
 
                 return (
                   <div key={option.label} className="space-y-1">
-                    <div className="flex items-center justify-between text-xs" style={{ color: BLUEBERRY_COLORS.textStrong }}>
+                    <div className="flex items-center justify-between text-caption" style={{ color: BLUEBERRY_COLORS.textStrong }}>
                       <span className="truncate max-w-[70%]" title={option.label}>
                         {option.label}
                       </span>
@@ -137,9 +137,9 @@ function AgreementQuestionCard({
             </div>
 
             <div className="overflow-x-auto">
-              <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-lg border border-metal-100 text-sm">
+              <table className="w-full border-separate border-spacing-0 overflow-hidden rounded-lg border border-metal-100 text-body">
                 <thead>
-                  <tr className="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-700">
+                  <tr className="bg-slate-50 text-left t-overline text-slate-700">
                     <th className="px-3 py-2">{t('labelings.create.answers.modal.itemAgreementOption')}</th>
                     <th className="px-3 py-2">{t('labelings.create.answers.modal.itemAgreementUsers')}</th>
                     <th className="px-3 py-2 text-right">{t('labelings.create.answers.modal.itemAgreementAgreedUsers')}</th>
@@ -166,7 +166,7 @@ function AgreementQuestionCard({
         )}
 
         {summary.missingResponders > 0 ? (
-          <p className="text-xs text-gray-500">
+          <p className="text-caption text-gray-500">
             {t('labelings.create.answers.modal.itemAgreementMissing', {
               count: summary.missingResponders,
             })}

@@ -80,11 +80,11 @@ export default function LabelingHeader({
 
           <div className="flex flex-col">
             <div className="flex items-center gap-3">
-              <span className="text-xl font-semibold leading-tight">
+              <span className="text-title-2">
                 {labeling?.title ||
                   (isLoading ? t('labelings.create.header.loadingTitle') : t('labelings.create.header.titleFallback'))}
               </span>
-              <span className="text-sm opacity-90">
+              <span className="text-body opacity-90">
                 {project?.name
                   ? t('labelings.create.header.projectLabel', {
                       name: project.name,
@@ -93,7 +93,7 @@ export default function LabelingHeader({
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-md mt-0.5">
+            <div className="flex items-center gap-3 mt-0.5">
               <span className="flex items-center gap-1">
                 <Calendar size={14} />
                 {`${formatDate(labeling?.start_date ?? null, locale)} - ${formatDate(labeling?.final_date ?? null, locale)}`}
@@ -101,7 +101,7 @@ export default function LabelingHeader({
 
               {/* These badges summarize configuration that is relevant across all tabs. */}
               {labeling?.users_per_item !== undefined && (
-                <span className="px-2 py-1 bg-white/20 text-white text-[11px] font-semibold uppercase tracking-wide">
+                <span className="px-2 py-1 bg-white/20 text-white t-overline">
                   {t('labelings.create.header.usersPerItem', {
                     count: labeling.users_per_item,
                   })}
@@ -109,7 +109,7 @@ export default function LabelingHeader({
               )}
 
               {labeling?.decision !== undefined && (
-                <span className="px-2 py-1 bg-white/20 text-white text-[11px] font-semibold uppercase tracking-wide">
+                <span className="px-2 py-1 bg-white/20 text-white t-overline">
                   {t('labelings.create.header.decisionLabel', {
                     value: labeling.decision ? t('common.yes') : t('common.no'),
                   })}
@@ -191,7 +191,7 @@ export default function LabelingHeader({
       <div className="mt-3 h-0.5 bg-white/80 rounded-full" />
 
       {/* Tabs only route between nested pages; they do not hold content state themselves. */}
-      <div className="flex gap-6 mt-2 text-sm justify-center">
+      <div className="flex gap-6 mt-2 text-body font-medium justify-center">
         {tabs.map((tab) => (
           <button
             key={tab.key}

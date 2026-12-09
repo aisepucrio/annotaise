@@ -98,7 +98,7 @@ function AdminForm({ element, onUpdate, t, compact = false }: AdminQuestionModul
         </div>
       </div>
 
-      <p className="text-xs text-gray-600">{activeSummary || t('labelings.create.questionType.number.basicMode')}</p>
+      <p className="text-caption text-gray-600">{activeSummary || t('labelings.create.questionType.number.basicMode')}</p>
     </div>
   );
 }

@@ -29,20 +29,20 @@ export const Basic: StoryObj<typeof PageLayout> = {
       <>
         <GridItemCard index={0}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">Projeto Alpha</h3>
-            <p className="text-sm text-gray-600">5 tarefas pendentes</p>
+            <h3 className="text-title-4">Projeto Alpha</h3>
+            <p className="text-body text-gray-600">5 tarefas pendentes</p>
           </div>
         </GridItemCard>
         <GridItemCard index={1}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">Projeto Beta</h3>
-            <p className="text-sm text-gray-600">12 tarefas concluídas</p>
+            <h3 className="text-title-4">Projeto Beta</h3>
+            <p className="text-body text-gray-600">12 tarefas concluídas</p>
           </div>
         </GridItemCard>
         <GridItemCard index={2}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">Projeto Gamma</h3>
-            <p className="text-sm text-gray-600">3 tarefas em andamento</p>
+            <h3 className="text-title-4">Projeto Gamma</h3>
+            <p className="text-body text-gray-600">3 tarefas em andamento</p>
           </div>
         </GridItemCard>
       </>
@@ -78,14 +78,14 @@ export const WithActionButton: StoryObj<typeof PageLayout> = {
       <>
         <GridItemCard index={0}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">John Doe</h3>
-            <p className="text-sm text-gray-600">john@example.com</p>
+            <h3 className="text-title-4">John Doe</h3>
+            <p className="text-body text-gray-600">john@example.com</p>
           </div>
         </GridItemCard>
         <GridItemCard index={1}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">Jane Smith</h3>
-            <p className="text-sm text-gray-600">jane@example.com</p>
+            <h3 className="text-title-4">Jane Smith</h3>
+            <p className="text-body text-gray-600">jane@example.com</p>
           </div>
         </GridItemCard>
       </>
@@ -170,9 +170,9 @@ export const WithInfoText: StoryObj<typeof PageLayout> = {
       <>
         <GridItemCard index={0}>
           <div className="p-4 bg-white rounded-lg">
-            <h3 className="font-semibold">Tarefa nº 1</h3>
-            <p className="text-sm text-gray-600">50% concluída</p>
-            <p className="mt-2 text-xs text-amber-700">Nota: Somente administradores podem criar e editar rotulações.</p>
+            <h3 className="text-title-4">Tarefa nº 1</h3>
+            <p className="text-body text-gray-600">50% concluída</p>
+            <p className="mt-2 text-caption text-amber-700">Nota: Somente administradores podem criar e editar rotulações.</p>
           </div>
         </GridItemCard>
       </>
@@ -206,14 +206,14 @@ export const CustomGridWidth: StoryObj<typeof PageLayout> = {
       <>
         <GridItemCard index={0}>
           <div className="p-6 bg-white rounded-lg">
-            <h3 className="font-semibold text-lg">Item largo 1</h3>
-            <p className="text-sm text-gray-600">Esta grade tem largura mínima de coluna de 600px</p>
+            <h3 className="text-title-3">Item largo 1</h3>
+            <p className="text-body text-gray-600">Esta grade tem largura mínima de coluna de 600px</p>
           </div>
         </GridItemCard>
         <GridItemCard index={1}>
           <div className="p-6 bg-white rounded-lg">
-            <h3 className="font-semibold text-lg">Item largo 2</h3>
-            <p className="text-sm text-gray-600">Os itens ficarão mais largos</p>
+            <h3 className="text-title-3">Item largo 2</h3>
+            <p className="text-body text-gray-600">Os itens ficarão mais largos</p>
           </div>
         </GridItemCard>
       </>
@@ -253,11 +253,11 @@ export const Complete: StoryObj<typeof PageLayout> = {
           <GridItemCard key={i} index={i - 1}>
             <div className="p-4 bg-white rounded-lg border border-gray-200">
               <div className="flex justify-between items-start mb-2">
-                <h3 className="font-semibold">Tarefa de rotulação {i}</h3>
-                <span className="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Ativa</span>
+                <h3 className="text-title-4">Tarefa de rotulação {i}</h3>
+                <span className="text-caption bg-green-100 text-green-700 px-2 py-1 rounded">Ativa</span>
               </div>
-              <p className="text-sm text-gray-600 mb-3">Projeto Alpha</p>
-              <div className="flex justify-between items-center text-xs text-gray-500 mb-3">
+              <p className="text-body text-gray-600 mb-3">Projeto Alpha</p>
+              <div className="flex justify-between items-center text-caption text-gray-500 mb-3">
                 <span>Progresso: {i * 15}%</span>
                 <span>{i} dias restantes</span>
               </div>

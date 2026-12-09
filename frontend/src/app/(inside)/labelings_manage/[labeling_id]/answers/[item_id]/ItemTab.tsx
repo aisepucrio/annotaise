@@ -68,7 +68,7 @@ export default function ItemTab({ itemGroup, itemGroups, onBack, onSelectItem, g
       <DetailViewLayout itemGroup={itemGroup} itemGroups={itemGroups} onSelectItem={onSelectItem} onBack={onBack} t={t}>
         <div className="pt-4">
           <div className="rounded-2xl bg-white p-6">
-            <p className="text-sm text-gray-600">{t('labelings.create.answers.modal.answersEmpty')}</p>
+            <p className="text-body text-gray-600">{t('labelings.create.answers.modal.answersEmpty')}</p>
           </div>
         </div>
       </DetailViewLayout>
@@ -106,9 +106,9 @@ export default function ItemTab({ itemGroup, itemGroups, onBack, onSelectItem, g
           <div className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(260px,380px)_minmax(220px,260px)] md:items-center">
             <div className="min-w-0">
               <div className="min-w-0">
-                <h3 className="truncate text-lg font-semibold text-gray-900">{itemLabel}</h3>
-                <p className="mt-1 text-xs uppercase tracking-wide text-gray-500">{itemResponsesLabel}</p>
-                <p className="mt-1 text-xs uppercase tracking-wide text-gray-500">{answeredAt}</p>
+                <h3 className="truncate text-title-3 text-gray-900">{itemLabel}</h3>
+                <p className="mt-1 t-overline text-gray-500">{itemResponsesLabel}</p>
+                <p className="mt-1 text-caption text-gray-500">{answeredAt}</p>
               </div>
             </div>
 
@@ -132,13 +132,13 @@ export default function ItemTab({ itemGroup, itemGroups, onBack, onSelectItem, g
               />
             </div>
             <div className="flex flex-col md:justify-self-end md:text-right">
-              <label className="text-xs font-semibold uppercase tracking-wide text-gray-700">
+              <label className="t-overline text-gray-700">
                 {t('labelings.create.answers.modal.selectUserLabel')}
               </label>
               <select
                 value={String(selectedAnswer.answered_by)}
                 onChange={(event) => setSelectedUserId(Number(event.target.value))}
-                className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200 md:min-w-[220px]"
+                className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-body text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200 md:min-w-[220px]"
               >
                 {userAnswers.map((answer) => (
                   <option key={answer.answered_by} value={answer.answered_by}>
@@ -147,7 +147,7 @@ export default function ItemTab({ itemGroup, itemGroups, onBack, onSelectItem, g
                 ))}
               </select>
               {hasGroupAttribution && (
-                <p className="mt-1 text-xs text-gray-600">
+                <p className="mt-1 text-caption text-gray-600">
                   {t('labelings.create.answers.modal.respondedAsLabel')}:{' '}
                   <span className="font-semibold text-gray-800">
                     {selectedAnswer.responded_as_name ?? t('labelings.create.answers.modal.respondedAsNone')}

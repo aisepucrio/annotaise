@@ -8,7 +8,6 @@ type ButtonProps = {
   icon?: React.ReactNode;
   onClick?: () => void;
   variant?: ButtonVariant;
-  bold?: boolean;
   disabled?: boolean;
   /** Fills available width when true. Default: true. */
   fill?: boolean;
@@ -28,7 +27,6 @@ export default function Button({
   icon,
   onClick,
   variant = 'normal',
-  bold = false,
   disabled = false,
   className = '',
   fill = true,
@@ -89,7 +87,6 @@ export default function Button({
   };
 
   const colors = getColors();
-  const fontWeight = bold ? 'font-bold' : 'font-normal';
   const paddingClasses = size === 'icon' ? 'p-2 ' : 'px-4 py-2';
 
   const asLink = Boolean(href) && !disabled;
@@ -102,10 +99,9 @@ export default function Button({
       className={`
         inline-flex items-center justify-center ${children ? 'gap-2' : ''} 
         rounded-lg ${paddingClasses}
-        transition-colors text-sm cursor-pointer
+        transition-colors text-body font-medium cursor-pointer
         ${fill ? 'w-full' : 'w-auto'}
         disabled:cursor-not-allowed
-        ${fontWeight}
         ${className}
       `}
       style={{

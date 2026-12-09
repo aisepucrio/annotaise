@@ -26,7 +26,7 @@ export const Playground: StoryObj<typeof GridLayout> = {
       {Array.from({ length: 6 }).map((_, i) => (
         <GridItemCard key={i} index={i}>
           <div className="p-4">
-            <h3 className="font-bold text-lg mb-2">Item {i + 1}</h3>
+            <h3 className="text-title-3 mb-2">Item {i + 1}</h3>
             <p className="text-gray-600">Conteúdo do card {i + 1}. Este é um exemplo de item no grid.</p>
           </div>
         </GridItemCard>
@@ -50,15 +50,15 @@ export const Examples: StoryObj<typeof GridLayout> = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-xl font-bold mb-4">Grid com 6 itens</h3>
+        <h3 className="text-title-2 mb-4">Grid com 6 itens</h3>
         <GridLayout>
           {Array.from({ length: 6 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold text-lg mb-2">Projeto {i + 1}</h4>
-                <p className="text-gray-600 text-sm">Descrição do projeto de rotulação</p>
+                <h4 className="text-title-3 mb-2">Projeto {i + 1}</h4>
+                <p className="text-gray-600 text-body">Descrição do projeto de rotulação</p>
                 <div className="mt-3 flex gap-2">
-                  <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Em andamento</span>
+                  <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-caption">Em andamento</span>
                 </div>
               </div>
             </GridItemCard>
@@ -84,24 +84,24 @@ export const DifferentCounts: StoryObj<typeof GridLayout> = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-xl font-bold mb-4">1 item</h3>
+        <h3 className="text-title-2 mb-4">1 item</h3>
         <GridLayout>
           <GridItemCard index={0}>
             <div className="p-4">
-              <h4 className="font-semibold">Único item</h4>
-              <p className="text-gray-600 text-sm">Quando há apenas um item, ele não se expande para preencher toda a largura</p>
+              <h4 className="text-title-4">Único item</h4>
+              <p className="text-gray-600 text-body">Quando há apenas um item, ele não se expande para preencher toda a largura</p>
             </div>
           </GridItemCard>
         </GridLayout>
       </div>
 
       <div>
-        <h3 className="text-xl font-bold mb-4">3 itens</h3>
+        <h3 className="text-title-2 mb-4">3 itens</h3>
         <GridLayout>
           {Array.from({ length: 3 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
+                <h4 className="text-title-4">Item {i + 1}</h4>
               </div>
             </GridItemCard>
           ))}
@@ -109,12 +109,12 @@ export const DifferentCounts: StoryObj<typeof GridLayout> = {
       </div>
 
       <div>
-        <h3 className="text-xl font-bold mb-4">9 itens</h3>
+        <h3 className="text-title-2 mb-4">9 itens</h3>
         <GridLayout>
           {Array.from({ length: 9 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
+                <h4 className="text-title-4">Item {i + 1}</h4>
               </div>
             </GridItemCard>
           ))}
@@ -139,13 +139,13 @@ export const ColumnSizes: StoryObj<typeof GridLayout> = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-xl font-bold mb-4">Colunas pequenas (300px)</h3>
+        <h3 className="text-title-2 mb-4">Colunas pequenas (300px)</h3>
         <GridLayout minColumnWidth="300px">
           {Array.from({ length: 6 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
-                <p className="text-gray-600 text-sm">Coluna de 300px</p>
+                <h4 className="text-title-4">Item {i + 1}</h4>
+                <p className="text-gray-600 text-body">Coluna de 300px</p>
               </div>
             </GridItemCard>
           ))}
@@ -153,13 +153,13 @@ export const ColumnSizes: StoryObj<typeof GridLayout> = {
       </div>
 
       <div>
-        <h3 className="text-xl font-bold mb-4">Colunas médias (400px)</h3>
+        <h3 className="text-title-2 mb-4">Colunas médias (400px)</h3>
         <GridLayout minColumnWidth="400px">
           {Array.from({ length: 6 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
-                <p className="text-gray-600 text-sm">Coluna de 400px</p>
+                <h4 className="text-title-4">Item {i + 1}</h4>
+                <p className="text-gray-600 text-body">Coluna de 400px</p>
               </div>
             </GridItemCard>
           ))}
@@ -167,13 +167,13 @@ export const ColumnSizes: StoryObj<typeof GridLayout> = {
       </div>
 
       <div>
-        <h3 className="text-xl font-bold mb-4">Colunas grandes (500px)</h3>
+        <h3 className="text-title-2 mb-4">Colunas grandes (500px)</h3>
         <GridLayout minColumnWidth="500px">
           {Array.from({ length: 6 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
-                <p className="text-gray-600 text-sm">Coluna de 500px</p>
+                <h4 className="text-title-4">Item {i + 1}</h4>
+                <p className="text-gray-600 text-body">Coluna de 500px</p>
               </div>
             </GridItemCard>
           ))}
@@ -199,31 +199,31 @@ export const VariedContent: StoryObj<typeof GridLayout> = {
     <GridLayout>
       <GridItemCard index={0}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Projeto Simples</h4>
-          <p className="text-gray-600 text-sm">Descrição breve</p>
+          <h4 className="text-title-3 mb-2">Projeto Simples</h4>
+          <p className="text-gray-600 text-body">Descrição breve</p>
         </div>
       </GridItemCard>
 
       <GridItemCard index={1}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Projeto com Mais Detalhes</h4>
-          <p className="text-gray-600 text-sm mb-3">
+          <h4 className="text-title-3 mb-2">Projeto com Mais Detalhes</h4>
+          <p className="text-gray-600 text-body mb-3">
             Este projeto tem uma descrição mais longa para demonstrar como os cards se comportam com diferentes quantidades de
             conteúdo.
           </p>
           <div className="flex gap-2 flex-wrap">
-            <span className="px-2 py-1 bg-green-100 text-green-800 rounded text-xs">Ativo</span>
-            <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-xs">Categoria A</span>
+            <span className="px-2 py-1 bg-green-100 text-green-800 rounded text-caption">Ativo</span>
+            <span className="px-2 py-1 bg-blue-100 text-blue-800 rounded text-caption">Categoria A</span>
           </div>
         </div>
       </GridItemCard>
 
       <GridItemCard index={2}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Projeto Complexo</h4>
-          <p className="text-gray-600 text-sm mb-3">Um projeto com múltiplos elementos e informações mais complexas.</p>
+          <h4 className="text-title-3 mb-2">Projeto Complexo</h4>
+          <p className="text-gray-600 text-body mb-3">Um projeto com múltiplos elementos e informações mais complexas.</p>
           <div className="space-y-2">
-            <div className="flex justify-between text-sm">
+            <div className="flex justify-between text-body">
               <span className="text-gray-500">Progresso:</span>
               <span className="font-semibold">75%</span>
             </div>
@@ -232,15 +232,15 @@ export const VariedContent: StoryObj<typeof GridLayout> = {
             </div>
           </div>
           <div className="mt-3 flex gap-2">
-            <span className="px-2 py-1 bg-purple-100 text-purple-800 rounded text-xs">Prioritário</span>
+            <span className="px-2 py-1 bg-purple-100 text-purple-800 rounded text-caption">Prioritário</span>
           </div>
         </div>
       </GridItemCard>
 
       <GridItemCard index={3}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Lista de Tarefas</h4>
-          <ul className="space-y-1 text-sm text-gray-600">
+          <h4 className="text-title-3 mb-2">Lista de Tarefas</h4>
+          <ul className="space-y-1 text-body text-gray-600">
             <li>✓ Tarefa concluída 1</li>
             <li>✓ Tarefa concluída 2</li>
             <li>○ Tarefa pendente 1</li>
@@ -251,8 +251,8 @@ export const VariedContent: StoryObj<typeof GridLayout> = {
 
       <GridItemCard index={4}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Informações do Usuário</h4>
-          <div className="space-y-2 text-sm">
+          <h4 className="text-title-3 mb-2">Informações do Usuário</h4>
+          <div className="space-y-2 text-body">
             <div className="flex gap-2">
               <span className="text-gray-500">Nome:</span>
               <span>João Silva</span>
@@ -271,15 +271,15 @@ export const VariedContent: StoryObj<typeof GridLayout> = {
 
       <GridItemCard index={5}>
         <div className="p-4">
-          <h4 className="font-bold text-lg mb-2">Estatísticas</h4>
+          <h4 className="text-title-3 mb-2">Estatísticas</h4>
           <div className="grid grid-cols-2 gap-3 text-center">
             <div>
-              <div className="text-2xl font-bold text-blue-600">42</div>
-              <div className="text-xs text-gray-500">Completos</div>
+              <div className="text-metric-lg t-tabular text-blue-600">42</div>
+              <div className="text-caption text-gray-500">Completos</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-orange-600">8</div>
-              <div className="text-xs text-gray-500">Pendentes</div>
+              <div className="text-metric-lg t-tabular text-orange-600">8</div>
+              <div className="text-caption text-gray-500">Pendentes</div>
             </div>
           </div>
         </div>
@@ -303,7 +303,7 @@ export const ColorPattern: StoryObj<typeof GridLayout> = {
   render: () => (
     <div className="flex flex-col gap-8">
       <div>
-        <h3 className="text-xl font-bold mb-4">Padrão xadrez de cores (baseado em posição)</h3>
+        <h3 className="text-title-2 mb-4">Padrão xadrez de cores (baseado em posição)</h3>
         <p className="text-gray-600 mb-4">
           As cores das bordas alternam em padrão xadrez. Items em posições (linha + coluna) pares têm blueberry-500, ímpares têm
           blueberry-700.
@@ -312,8 +312,8 @@ export const ColorPattern: StoryObj<typeof GridLayout> = {
           {Array.from({ length: 12 }).map((_, i) => (
             <GridItemCard key={i} index={i}>
               <div className="p-4">
-                <h4 className="font-semibold">Item {i + 1}</h4>
-                <p className="text-gray-500 text-xs mt-1">Índice: {i}</p>
+                <h4 className="text-title-4">Item {i + 1}</h4>
+                <p className="text-gray-500 text-caption mt-1">Índice: {i}</p>
               </div>
             </GridItemCard>
           ))}

@@ -68,7 +68,7 @@ export default function ForgotPasswordPage() {
         <div className="flex w-full justify-center mt-4">
           <a
             onClick={() => router.push('/login')}
-            className="text-sm text-blueberry-900 underline cursor-pointer hover:text-blueberry-700"
+            className="text-body text-blueberry-900 underline cursor-pointer hover:text-blueberry-700"
           >
             {t('forgotPassword.backToLogin')}
           </a>

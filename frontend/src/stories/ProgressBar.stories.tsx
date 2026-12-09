@@ -53,27 +53,27 @@ export const ColorExamples: StoryObj<typeof ProgressBar> = {
   render: () => (
     <div className="flex flex-col items-center gap-4 w-96">
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Azul (padrão)</p>
+        <p className="text-body mb-1 text-gray-600">Azul (padrão)</p>
         <ProgressBar value={60} max={100} label="60%" bgColor="bg-gray-200" fillColor="bg-blue-500" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Verde (sucesso)</p>
+        <p className="text-body mb-1 text-gray-600">Verde (sucesso)</p>
         <ProgressBar value={100} max={100} label="Completo!" bgColor="bg-green-100" fillColor="bg-green-400" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Vermelho (erro/atraso)</p>
+        <p className="text-body mb-1 text-gray-600">Vermelho (erro/atraso)</p>
         <ProgressBar value={75} max={100} label="Atrasado" bgColor="bg-red-100" fillColor="bg-red-400" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Amarelo (atenção)</p>
+        <p className="text-body mb-1 text-gray-600">Amarelo (atenção)</p>
         <ProgressBar value={40} max={100} label="40%" bgColor="bg-yellow-100" fillColor="bg-yellow-400" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Cores customizadas (blueberry)</p>
+        <p className="text-body mb-1 text-gray-600">Cores customizadas (blueberry)</p>
         <ProgressBar value={65} max={100} label="65 / 100 tarefas" bgColor="bg-blueberry-700-15" fillColor="bg-blueberry-700-25" />
       </div>
     </div>
@@ -100,22 +100,22 @@ export const BorderStyles: StoryObj<typeof ProgressBar> = {
   render: () => (
     <div className="flex flex-col items-center gap-4 w-96">
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Todas as bordas arredondadas (all)</p>
+        <p className="text-body mb-1 text-gray-600">Todas as bordas arredondadas (all)</p>
         <ProgressBar value={70} max={100} label="70%" rounded="all" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Apenas direita arredondada (right)</p>
+        <p className="text-body mb-1 text-gray-600">Apenas direita arredondada (right)</p>
         <ProgressBar value={70} max={100} label="70%" rounded="right" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Apenas esquerda arredondada (left)</p>
+        <p className="text-body mb-1 text-gray-600">Apenas esquerda arredondada (left)</p>
         <ProgressBar value={70} max={100} label="70%" rounded="left" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Sem bordas arredondadas (none)</p>
+        <p className="text-body mb-1 text-gray-600">Sem bordas arredondadas (none)</p>
         <ProgressBar value={70} max={100} label="70%" rounded="none" />
       </div>
     </div>
@@ -144,22 +144,22 @@ export const Heights: StoryObj<typeof ProgressBar> = {
   render: () => (
     <div className="flex flex-col items-center gap-4 w-96">
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Pequena (24px)</p>
+        <p className="text-body mb-1 text-gray-600">Pequena (24px)</p>
         <ProgressBar value={60} max={100} label="60%" height="24px" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Normal (32px)</p>
+        <p className="text-body mb-1 text-gray-600">Normal (32px)</p>
         <ProgressBar value={60} max={100} label="60%" height="32px" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Grande (40px)</p>
+        <p className="text-body mb-1 text-gray-600">Grande (40px)</p>
         <ProgressBar value={60} max={100} label="60%" height="40px" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Extra grande (48px)</p>
+        <p className="text-body mb-1 text-gray-600">Extra grande (48px)</p>
         <ProgressBar value={60} max={100} label="60%" height="48px" />
       </div>
     </div>
@@ -183,27 +183,27 @@ export const CustomLabels: StoryObj<typeof ProgressBar> = {
   render: () => (
     <div className="flex flex-col items-center gap-4 w-96">
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Porcentagem simples</p>
+        <p className="text-body mb-1 text-gray-600">Porcentagem simples</p>
         <ProgressBar value={75} max={100} label="75%" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Contador de itens</p>
+        <p className="text-body mb-1 text-gray-600">Contador de itens</p>
         <ProgressBar value={35} max={50} label="35 / 50 tarefas" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Texto customizado</p>
+        <p className="text-body mb-1 text-gray-600">Texto customizado</p>
         <ProgressBar value={100} max={100} label="Concluído!" bgColor="bg-green-100" fillColor="bg-green-400" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Dias passados</p>
+        <p className="text-body mb-1 text-gray-600">Dias passados</p>
         <ProgressBar value={7} max={10} label="7 / 10 dias passados" />
       </div>
 
       <div className="w-full">
-        <p className="text-sm mb-1 text-gray-600">Sem label</p>
+        <p className="text-body mb-1 text-gray-600">Sem label</p>
         <ProgressBar value={60} max={100} />
       </div>
     </div>
@@ -271,7 +271,7 @@ export const RealWorldExample: StoryObj<typeof ProgressBar> = {
 
           return (
             <div key={idx} className="w-full">
-              <p className="text-sm mb-2 text-gray-800 font-semibold">{ex.title}</p>
+              <p className="text-title-4 mb-2 text-gray-800">{ex.title}</p>
               <div className="flex flex-col gap-3">
                 <ProgressBar
                   value={ex.days_passed}

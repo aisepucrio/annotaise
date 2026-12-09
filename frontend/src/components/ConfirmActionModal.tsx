@@ -54,7 +54,7 @@ export default function ConfirmActionModal({
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="sm">
       <div className="space-y-4">
-        {description && <div className="text-sm text-metal-700">{description}</div>}
+        {description && <div className="text-body text-metal-700">{description}</div>}
 
         <div className="flex justify-between gap-3 pt-2">
           <Button onClick={onClose} disabled={isLoading} fill={true} variant="white">

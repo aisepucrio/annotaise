@@ -30,7 +30,7 @@ export const Playground: StoryObj<typeof Button> = {
         story: `
 Botão base editável.
 
-Use os controles para testar **variant**, **size**, **fill**, **bold** e **icon**.
+Use os controles para testar **variant**, **size**, **fill** e **icon**.
 Este exemplo não impõe nenhuma largura.
         `,
       },
@@ -103,19 +103,6 @@ export const Sizes: StoryObj<typeof Button> = {
       },
     },
   },
-};
-
-/* =======================
-   FONT WEIGHT
-======================= */
-
-export const FontWeight: StoryObj<typeof Button> = {
-  render: () => (
-    <div className="flex flex-col items-center gap-3 w-64">
-      <Button>Texto normal</Button>
-      <Button bold>Texto em destaque</Button>
-    </div>
-  ),
 };
 
 /* =======================

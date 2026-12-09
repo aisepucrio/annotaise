@@ -16,7 +16,7 @@ function isValidEmail(value: string): boolean {
 
 
 function AdminForm({ t }: AdminQuestionModuleProps) {
-  return <div className="text-xs text-gray-600">{t('labelings.create.questionType.email.noConfig')}</div>;
+  return <div className="text-caption text-gray-600">{t('labelings.create.questionType.email.noConfig')}</div>;
 }
 
 function getAdminQuestionPatch() {

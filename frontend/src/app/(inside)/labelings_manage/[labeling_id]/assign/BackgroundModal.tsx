@@ -76,11 +76,11 @@ const BackgroundModal = forwardRef<BackgroundModalHandle, BackgroundModalProps>(
       className="max-w-4xl"
     >
       {backgroundLoading ? (
-        <p className="text-sm text-gray-500">{t('common.loading')}</p>
+        <p className="text-body text-gray-500">{t('common.loading')}</p>
       ) : !backgroundAnswer ? (
-        <p className="text-sm text-gray-600">{t('labelings.create.assign.background.emptyAnswer')}</p>
+        <p className="text-body text-gray-600">{t('labelings.create.assign.background.emptyAnswer')}</p>
       ) : orderedSections.length === 0 ? (
-        <p className="text-sm text-gray-600">{t('labelings.create.assign.background.formNotConfigured')}</p>
+        <p className="text-body text-gray-600">{t('labelings.create.assign.background.formNotConfigured')}</p>
       ) : (
         <div className="space-y-6">
           {orderedSections.map((section) => (

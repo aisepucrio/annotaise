@@ -161,7 +161,7 @@ export default function NewUserModal({ open, onClose, onSubmit }: NewUserModalPr
     <Modal open={open} onClose={onClose} title={t('users.new.title')} description={t('users.new.description')} maxWidth="md">
       <form onSubmit={handleSubmit} className="space-y-5">
         <div className="flex flex-col gap-1">
-          <label htmlFor="invite-emails" className="text-sm font-medium">
+          <label htmlFor="invite-emails" className="t-label">
             {t('users.new.emailLabel')}
           </label>
           <textarea
@@ -170,9 +170,9 @@ export default function NewUserModal({ open, onClose, onSubmit }: NewUserModalPr
             placeholder={t('users.new.emailPlaceholder')}
             value={emailsRaw}
             onChange={(e) => setEmailsRaw(e.target.value)}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blueberry-600 resize-none"
+            className="w-full rounded-md border border-gray-300 px-3 py-2 text-body focus:outline-none focus:ring-2 focus:ring-blueberry-600 resize-none"
           />
-          <span className="text-xs text-gray-400">{t('users.new.emailHelp')}</span>
+          <span className="t-helper text-gray-400">{t('users.new.emailHelp')}</span>
         </div>
 
         <div>
@@ -196,11 +196,11 @@ export default function NewUserModal({ open, onClose, onSubmit }: NewUserModalPr
         </div>
 
         <div className="space-y-2">
-          <p className="text-sm font-medium text-gray-800">{t('users.new.assignmentTitle')}</p>
+          <p className="t-label text-gray-800">{t('users.new.assignmentTitle')}</p>
           {assignmentOptionsLoading ? (
-            <p className="text-xs text-gray-500">{t('users.new.assignmentLoading')}</p>
+            <p className="text-caption text-gray-500">{t('users.new.assignmentLoading')}</p>
           ) : !assignmentProjects || assignmentProjects.length === 0 ? (
-            <p className="text-xs text-gray-500">{t('users.new.assignmentEmpty')}</p>
+            <p className="text-caption text-gray-500">{t('users.new.assignmentEmpty')}</p>
           ) : (
             <div className="max-h-36 overflow-auto rounded-md border border-gray-200 p-2 space-y-2">
               {assignmentProjects.map((project) => {
@@ -217,14 +217,14 @@ export default function NewUserModal({ open, onClose, onSubmit }: NewUserModalPr
                         onChange={(next) => toggleProjectSelection(project.id, next, projectLabelingIds)}
                         variant="square"
                       />
-                      <label htmlFor={projectCheckboxId} className="cursor-pointer text-sm text-gray-700 font-medium">
+                      <label htmlFor={projectCheckboxId} className="cursor-pointer t-label text-gray-700">
                         {project.name}
                       </label>
                     </div>
 
                     <div className="ml-6 space-y-1">
                       {project.labelings.length === 0 ? (
-                        <p className="text-xs text-gray-400">{t('users.new.assignmentNoLabelings')}</p>
+                        <p className="text-caption text-gray-400">{t('users.new.assignmentNoLabelings')}</p>
                       ) : (
                         project.labelings.map((labeling) => {
                           const labelingChecked = selectedLabelingIds.includes(labeling.id);
@@ -238,7 +238,7 @@ export default function NewUserModal({ open, onClose, onSubmit }: NewUserModalPr
                                 onChange={(next) => toggleLabelingSelection(project.id, projectLabelingIds, labeling.id, next)}
                                 variant="square"
                               />
-                              <label htmlFor={labelingCheckboxId} className="cursor-pointer text-xs text-gray-600">
+                              <label htmlFor={labelingCheckboxId} className="cursor-pointer text-caption text-gray-600">
                                 {labeling.title}
                               </label>
                             </div>

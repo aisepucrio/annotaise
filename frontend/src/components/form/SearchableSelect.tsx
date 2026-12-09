@@ -144,7 +144,7 @@ export default function SearchableSelect({
             className="absolute z-20 mt-1 max-h-60 w-full overflow-auto rounded-md border border-metal-200 bg-white py-1 shadow-lg"
           >
             {filteredOptions.length === 0 ? (
-              <li className="px-3 py-2 text-sm text-metal-400">{t('common.noResults')}</li>
+              <li className="px-3 py-2 text-body text-metal-400">{t('common.noResults')}</li>
             ) : (
               filteredOptions.map((option, index) => (
                 <li
@@ -155,14 +155,14 @@ export default function SearchableSelect({
                   onMouseEnter={() => setHighlightedIndex(index)}
                   onClick={() => selectOption(option)}
                   className={cn(
-                    'cursor-pointer px-3 py-2 text-sm text-metal-700',
+                    'cursor-pointer px-3 py-2 text-body text-metal-700',
                     index === highlightedIndex && 'bg-blueberry-700-15',
                     option.value === value && 'font-medium text-blueberry-700'
                   )}
                 >
                   {option.label}
                   {option.description ? (
-                    <span className="block text-xs text-metal-400">{option.description}</span>
+                    <span className="block text-caption text-metal-400">{option.description}</span>
                   ) : null}
                 </li>
               ))

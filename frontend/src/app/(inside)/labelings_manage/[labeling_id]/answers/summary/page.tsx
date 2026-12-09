@@ -74,7 +74,7 @@ export default function SummaryTab({ labelingId, usersPerItem, answers, answersL
   if (answersLoading) {
     return (
       <div className="max-w-6xl mx-auto mt-2">
-        <p className="text-sm text-gray-500">{t('labelings.create.summary.loading')}</p>
+        <p className="text-body text-gray-500">{t('labelings.create.summary.loading')}</p>
       </div>
     );
   }
@@ -82,7 +82,7 @@ export default function SummaryTab({ labelingId, usersPerItem, answers, answersL
   return (
     <div className="max-w-6xl mx-auto mt-2">
       {orderedQuestionSections.length === 0 ? (
-        <p className="text-sm text-gray-600">{t('labelings.create.summary.empty')}</p>
+        <p className="text-body text-gray-600">{t('labelings.create.summary.empty')}</p>
       ) : (
         <div>
           {orderedQuestionSections.map((section, sectionIndex) => (

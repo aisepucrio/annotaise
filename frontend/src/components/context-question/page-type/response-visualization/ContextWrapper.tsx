@@ -55,7 +55,7 @@ export default function ContextWrapper({
       ) : null}
 
       {renderedValue !== undefined ? (
-        <div className="mt-2 wrap-break-word rounded-md bg-blueberry-700-25 px-3 py-2 text-sm text-metal-700">{renderedValue}</div>
+        <div className="mt-2 wrap-break-word rounded-md bg-blueberry-700-25 px-3 py-2 text-body text-metal-700">{renderedValue}</div>
       ) : null}
     </article>
   );

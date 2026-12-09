@@ -563,7 +563,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
               className="shrink-0"
             />
             <div className="flex items-center gap-1">
-              <label htmlFor="csv-form-mode" className="cursor-pointer text-sm font-medium text-metal-900">
+              <label htmlFor="csv-form-mode" className="cursor-pointer t-label text-metal-900">
                 {t('labelings.upload.formModeLabel')}
               </label>
               <Tooltip content={t('labelings.upload.formModeTooltip')} color="var(--metal-700)" size="sm" />
@@ -588,7 +588,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                 {t('labelings.upload.button')}
               </Button>
 
-              <p className="text-xs text-gray-600">
+              <p className="text-caption text-gray-600">
                 {draft.file
                   ? t('labelings.upload.selectedFile', {
                       name: draft.file.name,
@@ -597,7 +597,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
               </p>
 
               {isAnalyzingFile && (
-                <div className="flex items-center gap-2 text-xs text-gray-500">
+                <div className="flex items-center gap-2 text-caption text-gray-500">
                   <Loader2 className="h-4 w-4 animate-spin" />
                   {t('labelings.upload.analyzing')}
                 </div>
@@ -606,7 +606,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
           )}
 
           {!isFormMode && hasEmptyFields && (
-            <div className="mt-4 rounded-lg border border-red-blueberry bg-red-50 px-3 py-2 text-sm text-red-blueberry">
+            <div className="mt-4 rounded-lg border border-red-blueberry bg-red-50 px-3 py-2 text-body text-red-blueberry">
               <TriangleAlert className="inline-block mr-1 mb-0.5 w-4 h-4" />
               {t('labelings.upload.emptyFields.textStart')} <strong>{t('labelings.upload.emptyFields.highlightEmpty')}</strong>{' '}
               {t('labelings.upload.emptyFields.textMiddle')} <strong>{t('labelings.upload.emptyFields.highlightMissingInfo')}</strong>;{' '}
@@ -662,7 +662,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
             />
 
             {!isLoadingProjects && !(projects?.length ?? 0) && (
-              <p className="mt-1 text-xs text-orange-600">{t('labelings.upload.noProjects')}</p>
+              <p className="mt-1 text-caption text-orange-600">{t('labelings.upload.noProjects')}</p>
             )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -710,8 +710,8 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
           {/* Cards instead of a select: the options are few and fixed, and an open dropdown
               covered the footer buttons in a modal this short. */}
           <div>
-            <p className="text-sm font-medium text-metal-900">{t('labelings.upload.distributionStrategyLabel')}</p>
-            <p className="mt-1 text-xs text-metal-500">{t('labelings.upload.distributionStrategyTooltip')}</p>
+            <p className="t-label text-metal-900">{t('labelings.upload.distributionStrategyLabel')}</p>
+            <p className="mt-1 text-caption text-metal-500">{t('labelings.upload.distributionStrategyTooltip')}</p>
           </div>
 
           {strategyOptions.map((option) => {
@@ -736,7 +736,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                   }
                   className="h-4 w-4 shrink-0 accent-blueberry-700"
                 />
-                <span className="text-sm font-medium text-metal-900">{option.label}</span>
+                <span className="t-label text-metal-900">{option.label}</span>
               </label>
             );
           })}
@@ -769,7 +769,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                       className="shrink-0"
                     />
                     <div className="flex items-center gap-1">
-                      <label htmlFor="csv-decision" className="cursor-pointer text-sm font-medium text-metal-900">
+                      <label htmlFor="csv-decision" className="cursor-pointer t-label text-metal-900">
                         {t('labelings.upload.decisionLabel')}
                       </label>
                       <Tooltip content={t('labelings.upload.decisionTooltip')} color="var(--metal-700)" size="sm" />
@@ -778,13 +778,13 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
 
                   {/* Without this, the field just greys out and the user is left guessing. */}
                   {forcesSingleAnswer && (
-                    <p className="mt-1.5 text-xs text-blueberry-700">{t('labelings.upload.onlyAutoStrategy')}</p>
+                    <p className="mt-1.5 text-caption text-blueberry-700">{t('labelings.upload.onlyAutoStrategy')}</p>
                   )}
 
                   {draft.payload.decision && !forcesSingleAnswer ? (
                     <div className="mt-2 rounded-md border border-metal-200 bg-white p-2">
                       <div className="mb-2 flex items-center gap-1">
-                        <span className="text-sm text-metal-700">{t('labelings.upload.decisionModeLabel')}</span>
+                        <span className="text-body text-metal-700">{t('labelings.upload.decisionModeLabel')}</span>
                         <Tooltip content={t('labelings.upload.decisionModeTooltip')} color="var(--metal-700)" size="sm" />
                       </div>
                       <Select
@@ -834,7 +834,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                   className="shrink-0"
                 />
                 <div className="flex items-center gap-1">
-                  <label htmlFor="csv-background-form" className="cursor-pointer text-sm font-medium text-metal-900">
+                  <label htmlFor="csv-background-form" className="cursor-pointer t-label text-metal-900">
                     {t('labelings.upload.backgroundFormLabel')}
                   </label>
                   <Tooltip content={t('labelings.upload.backgroundFormTooltip')} color="var(--metal-700)" size="sm" />
@@ -866,7 +866,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
             />
 
             {forcesSingleAnswer && (
-              <p className="-mt-3 text-xs text-blueberry-700">{t('labelings.upload.onlyAutoStrategy')}</p>
+              <p className="-mt-3 text-caption text-blueberry-700">{t('labelings.upload.onlyAutoStrategy')}</p>
             )}
         </div>
       )}
@@ -877,16 +877,16 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
               <div className="rounded-xl border border-metal-200 bg-metal-50 px-4 py-4 space-y-4">
                 <div>
                   <div className="flex items-center gap-1">
-                    <p className="text-sm font-medium text-metal-900">{t('labelings.create.groups.title')}</p>
+                    <p className="text-body font-medium text-metal-900">{t('labelings.create.groups.title')}</p>
                     <Tooltip content={t('labelings.create.groups.description')} color="var(--metal-700)" size="sm" />
                   </div>
-                  <p className="mt-1 text-xs text-gray-600">
+                  <p className="mt-1 text-caption text-gray-600">
                     {t('labelings.create.groups.usersPerItem', { count: usersPerItem })}
                   </p>
                 </div>
 
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-sm font-medium text-gray-900">{t('labelings.create.groups.listTitle')}</p>
+                  <p className="text-body font-medium text-gray-900">{t('labelings.create.groups.listTitle')}</p>
                   <Button
                     type="button"
                     variant="normal"
@@ -901,9 +901,9 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                 </div>
 
                 {noGroupsAvailable ? (
-                  <p className="text-sm text-gray-600">{t('labelings.create.groups.noGroups')}</p>
+                  <p className="text-body text-gray-600">{t('labelings.create.groups.noGroups')}</p>
                 ) : groupRows.length === 0 ? (
-                  <p className="text-sm text-gray-600">{t('labelings.create.groups.empty')}</p>
+                  <p className="text-body text-gray-600">{t('labelings.create.groups.empty')}</p>
                 ) : (
                   <div className="space-y-2">
                     {groupRows.map((row, index) => (
@@ -936,7 +936,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
                 )}
 
                 {!noGroupsAvailable && groupRows.length > 0 && (
-                  <div className="text-sm">
+                  <div className="text-body">
                     {exceedsUsersPerItem ? (
                       <p className="text-red-600">
                         {t('labelings.create.groups.exceeds', { assigned: assignedToGroups, total: usersPerItem })}
@@ -956,9 +956,9 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
         <div className="divide-y divide-metal-200 rounded-xl border border-metal-200">
           {reviewRows.map((row) => (
             <div key={row.label} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5">
-              <span className="text-sm text-metal-700">{row.label}</span>
+              <span className="text-body text-metal-700">{row.label}</span>
               <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-metal-900">{row.value}</span>
+                <span className="text-body font-medium text-metal-900">{row.value}</span>
                 <button
                   type="button"
                   onClick={() => handleEditStep(row.step)}
@@ -972,7 +972,7 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
             </div>
           ))}
           {showGroups && groupRows.length > 0 && (
-            <p className="px-4 py-2.5 text-xs text-metal-700">{t('labelings.create.groups.readonlyNote')}</p>
+            <p className="px-4 py-2.5 text-caption text-metal-700">{t('labelings.create.groups.readonlyNote')}</p>
           )}
         </div>
       )}

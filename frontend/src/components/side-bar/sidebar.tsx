@@ -122,7 +122,7 @@ export default function Sidebar({ isOpen = true, onToggle }: SidebarProps) {
           />
         </ul>
 
-        <div className="text-sm text-gray-500 mt-auto w-full space-y-1 pl-0">
+        <div className="text-body text-gray-500 mt-auto w-full space-y-1 pl-0">
           {isAdmin ? (
             <SidebarItem
               icon={<BookOpen size={24} />}
@@ -133,7 +133,7 @@ export default function Sidebar({ isOpen = true, onToggle }: SidebarProps) {
               collapsed={!isOpen}
             />
           ) : null}
-          <button type="button" className="text-sm text-red-400 mt-auto w-full space-y-1" onClick={handleLogout}>
+          <button type="button" className="text-body font-medium text-red-400 mt-auto w-full space-y-1" onClick={handleLogout}>
             <SidebarItem
               icon={<LogOut size={24} />}
               label={t('sidebar.logout')}

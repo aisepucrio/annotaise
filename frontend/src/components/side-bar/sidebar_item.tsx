@@ -59,7 +59,7 @@ export default function SidebarItem({ icon, label, href, alias, hover_color, col
       <div className="w-6 h-6 flex items-center justify-center">{icon}</div>
       <span
         className={`
-          text-[0.95rem] font-medium transition-opacity duration-200
+          text-body font-medium transition-opacity duration-200
           ${showLabel ? 'opacity-100' : 'opacity-0 w-0 overflow-hidden'}
         `}
       >

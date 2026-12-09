@@ -34,7 +34,7 @@ export default function FilterBar({
           onChange={(e) => onChange(e.target.value)}
           className="
             w-full rounded-xs bg-metal-50
-            px-5 py-2 pr-12 text-sm text-gray-700
+            px-5 py-2 pr-12 text-body text-gray-700
             placeholder-gray-400 focus:outline-none
             shadow-sm
             border-b-3
@@ -54,7 +54,7 @@ export default function FilterBar({
             variant="normal"
             icon={<Filter size={16} className="opacity-90" />}
             fill={false}
-            className="px-4 py-2 shadow-md text-sm"
+            className="px-4 py-2 shadow-md"
             onClick={onFilterClick}
           >
             {filterButtonText}

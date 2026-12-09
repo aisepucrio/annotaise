@@ -206,10 +206,10 @@ function AdminForm({ element, onUpdate, t, allowFollowUp = true }: AdminQuestion
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-blueberry-900">
+        <span className="text-caption font-medium text-blueberry-900">
           {t('labelings.create.questionType.multipleChoice.optionsLabel')}
         </span>
-        <label className="flex cursor-pointer items-center gap-2 text-sm text-blueberry-900">
+        <label className="flex cursor-pointer items-center gap-2 text-body text-blueberry-900">
           <input
             type="checkbox"
             className="h-4 w-4 cursor-pointer accent-blueberry-700"
@@ -236,7 +236,7 @@ function AdminForm({ element, onUpdate, t, allowFollowUp = true }: AdminQuestion
                       containerClassName="flex-1"
                       value={choice.text}
                       onChange={(event) => updateChoice(choice.id, { text: event.target.value })}
-                      className="text-sm"
+                      className="text-body"
                     />
                     {allowFollowUp ? (
                       <button
@@ -283,7 +283,6 @@ function AdminForm({ element, onUpdate, t, allowFollowUp = true }: AdminQuestion
           size="icon"
           fill={false}
           ariaLabel={t('labelings.create.questionType.multipleChoice.addOption')}
-          className="text-lg leading-none"
         >
           <Plus size={20} />
         </Button>
@@ -479,10 +478,10 @@ function FollowUpAdminEditor({
   return (
     <div className="ml-8 mt-1 flex flex-col gap-2 rounded-lg border border-blueberry-700-25 bg-blue-50 p-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-blueberry-700">
+        <span className="text-caption font-medium text-blueberry-700">
           {t('labelings.create.questionType.multipleChoice.followUp.title')}
         </span>
-        <label className="flex cursor-pointer items-center gap-2 text-xs text-blueberry-900">
+        <label className="flex cursor-pointer items-center gap-2 text-caption text-blueberry-900">
           <input
             type="checkbox"
             className="h-3.5 w-3.5 cursor-pointer accent-blueberry-700"
@@ -499,7 +498,7 @@ function FollowUpAdminEditor({
           value={followUp.text ?? ''}
           onChange={(event) => updateFollowUp({ text: event.target.value })}
           containerClassName="flex-1"
-          className="text-sm"
+          className="text-body"
         />
         <Select
           containerClassName="w-1/3"
@@ -631,7 +630,7 @@ function UserLabeling({ element, value, onChange, answers, onAnswerChange, t, al
       })}
 
       {items.length === 0 ? (
-        <p className="text-xs text-metal-700">{t('labelings.create.questionType.multipleChoice.noOptions')}</p>
+        <p className="text-caption text-metal-700">{t('labelings.create.questionType.multipleChoice.noOptions')}</p>
       ) : null}
     </div>
   );
@@ -651,7 +650,7 @@ function ChoiceInput({
   onChange: () => void;
 }) {
   return (
-    <div className="flex items-start gap-2 text-sm text-metal-900">
+    <div className="flex items-start gap-2 text-body text-metal-900">
       <Checkbox
         id={id}
         variant={variant}
@@ -687,7 +686,7 @@ function FollowUpUserBlock({
   return (
     <div className="ml-8 mb-1 mt-2 rounded-lg border border-blueberry-700-25 bg-blue-50 p-3">
       {followUp.text ? (
-        <div className="mb-2 flex items-center gap-1 text-sm font-medium text-blueberry-700">
+        <div className="mb-2 flex items-center gap-1 text-body font-medium text-blueberry-700">
           <MarkdownContent>{followUp.text}</MarkdownContent>
           {followUp.required ? <span className="text-red-400">*</span> : null}
         </div>
@@ -877,7 +876,7 @@ function MultipleChoiceSummaryRows({
 
         return (
           <div key={item.label} className="space-y-1">
-            <div className="flex items-center justify-between gap-2 text-xs text-blueberry-900">
+            <div className="flex items-center justify-between gap-2 text-caption text-blueberry-900">
               <div className="flex min-w-0 items-center gap-1">
                 {followUp && choiceMatch ? (
                   <button
@@ -955,7 +954,7 @@ function FollowUpResponseSummary({
   return (
     <div className="ml-6 mt-2 rounded-lg border border-blueberry-700-25 bg-blue-50 p-3">
       {followUp.text ? (
-        <div className="mb-2 text-sm font-medium text-blueberry-700">
+        <div className="mb-2 text-body font-medium text-blueberry-700">
           <MarkdownContent>{followUp.text}</MarkdownContent>
         </div>
       ) : null}
@@ -1057,20 +1056,20 @@ function AgreementPanel({
     <div className="rounded-lg border p-3" style={{ borderColor: 'var(--blueberry-700-15)' }}>
       <div className="space-y-2">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <p className="text-xs font-semibold text-blueberry-900">{t('labelings.create.summary.agreement.title')}</p>
+          <p className="text-caption font-medium text-blueberry-900">{t('labelings.create.summary.agreement.title')}</p>
 
           {typeof minAgreement === 'number' &&
           Array.isArray(agreementThresholdOptions) &&
           agreementThresholdOptions.length > 0 &&
           onMinAgreementChange ? (
             <div className="flex flex-col">
-              <label className="text-[11px] font-semibold text-gray-700">
+              <label className="text-caption font-medium text-gray-700">
                 {t('labelings.create.summary.agreement.minAgreementLabel')}
               </label>
               <select
                 value={String(minAgreement)}
                 onChange={(event) => onMinAgreementChange(Number(event.target.value))}
-                className="mt-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-xs text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className="mt-1 rounded-md border border-gray-300 bg-white px-2 py-1 text-caption text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
               >
                 {agreementThresholdOptions.map((threshold) => (
                   <option key={threshold} value={threshold}>
@@ -1085,13 +1084,13 @@ function AgreementPanel({
         <SummaryBarChart items={agreementItems} total={possibleAgreements} />
 
         {possibleAgreements > 0 ? (
-          <p className="text-xs text-gray-500">
+          <p className="text-caption text-gray-500">
             {t('labelings.create.summary.agreement.possibleItems', {
               count: String(possibleAgreements),
             })}
           </p>
         ) : (
-          <p className="text-xs text-gray-500">{t('labelings.create.summary.agreement.noPairs')}</p>
+          <p className="text-caption text-gray-500">{t('labelings.create.summary.agreement.noPairs')}</p>
         )}
       </div>
     </div>

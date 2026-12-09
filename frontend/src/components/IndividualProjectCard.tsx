@@ -42,7 +42,7 @@ export default function IndividualProjectCard({
         className="absolute inset-0 cursor-pointer rounded-br-xl rounded-ss-3xl"
       />
 
-      <h3 className={`${labelings_late > 0 ? 'text-red-700' : 'text-black'} font-semibold leading-tight pr-10`}>
+      <h3 className={`${labelings_late > 0 ? 'text-red-700' : 'text-black'} text-title-3 pr-10`}>
         {title}
         <ArrowUpRight size={22} color="black" className="inline ml-1 mb-1 text-gray-400" />
       </h3>
@@ -94,5 +94,5 @@ export default function IndividualProjectCard({
 
 function StatusBadge({ type, text }: { type: 'ok' | 'warning'; text: string }) {
   const styles = type === 'ok' ? 'bg-blue-100 text-blue-900' : 'bg-rose-100 text-rose-800';
-  return <span className={`flex items-center justify-center rounded-lg px-2 text-sm w-full h-20 text-center ${styles}`}>{text}</span>;
+  return <span className={`flex items-center justify-center rounded-lg px-2 text-body w-full h-20 text-center ${styles}`}>{text}</span>;
 }

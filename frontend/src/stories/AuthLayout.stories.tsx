@@ -24,7 +24,7 @@ export const Login: StoryObj<typeof AuthLayout> = {
       <div className="mt-8">
         <form className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">E-mail</span>
+            <span className="t-label text-gray-700">E-mail</span>
             <input
               type="email"
               placeholder="seuemail@exemplo.com"
@@ -33,7 +33,7 @@ export const Login: StoryObj<typeof AuthLayout> = {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">Senha</span>
+            <span className="t-label text-gray-700">Senha</span>
             <input
               type="password"
               placeholder="Digite sua senha"
@@ -41,11 +41,11 @@ export const Login: StoryObj<typeof AuthLayout> = {
             />
           </label>
 
-          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white text-body font-medium hover:bg-blue-700">
             Entrar
           </button>
 
-          <div className="text-center text-sm text-gray-600">
+          <div className="text-center text-body text-gray-600">
             <a className="underline cursor-pointer">Esqueci minha senha</a>
           </div>
         </form>
@@ -79,7 +79,7 @@ export const Cadastro: StoryObj<typeof AuthLayout> = {
       <div className="mt-8">
         <form className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">Nome</span>
+            <span className="t-label text-gray-700">Nome</span>
             <input
               type="text"
               placeholder="Seu nome"
@@ -88,7 +88,7 @@ export const Cadastro: StoryObj<typeof AuthLayout> = {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">E-mail</span>
+            <span className="t-label text-gray-700">E-mail</span>
             <input
               type="email"
               placeholder="seuemail@exemplo.com"
@@ -97,7 +97,7 @@ export const Cadastro: StoryObj<typeof AuthLayout> = {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">Senha</span>
+            <span className="t-label text-gray-700">Senha</span>
             <input
               type="password"
               placeholder="Crie uma senha"
@@ -105,11 +105,11 @@ export const Cadastro: StoryObj<typeof AuthLayout> = {
             />
           </label>
 
-          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white text-body font-medium hover:bg-blue-700">
             Cadastrar
           </button>
 
-          <div className="text-center text-sm text-gray-600">
+          <div className="text-center text-body text-gray-600">
             Já tem conta? <a className="underline cursor-pointer">Entrar</a>
           </div>
         </form>
@@ -139,11 +139,11 @@ export const SemSubtitulo: StoryObj<typeof AuthLayout> = {
     subtitle: undefined,
     children: (
       <div className="mt-8">
-        <p className="text-sm text-gray-600 mb-4">Informe seu e-mail para receber instruções.</p>
+        <p className="text-body text-gray-600 mb-4">Informe seu e-mail para receber instruções.</p>
 
         <div className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">E-mail</span>
+            <span className="t-label text-gray-700">E-mail</span>
             <input
               type="email"
               placeholder="seuemail@exemplo.com"
@@ -151,7 +151,7 @@ export const SemSubtitulo: StoryObj<typeof AuthLayout> = {
             />
           </label>
 
-          <button type="button" className="h-11 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          <button type="button" className="h-11 rounded-lg bg-blue-600 text-white text-body font-medium hover:bg-blue-700">
             Enviar
           </button>
         </div>
@@ -184,7 +184,7 @@ export const SubtituloLongo: StoryObj<typeof AuthLayout> = {
       <div className="mt-8">
         <div className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">E-mail</span>
+            <span className="t-label text-gray-700">E-mail</span>
             <input
               type="email"
               placeholder="seuemail@exemplo.com"
@@ -193,7 +193,7 @@ export const SubtituloLongo: StoryObj<typeof AuthLayout> = {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">Senha</span>
+            <span className="t-label text-gray-700">Senha</span>
             <input
               type="password"
               placeholder="Digite sua senha"
@@ -201,7 +201,7 @@ export const SubtituloLongo: StoryObj<typeof AuthLayout> = {
             />
           </label>
 
-          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white text-body font-medium hover:bg-blue-700">
             Continuar
           </button>
         </div>
@@ -231,13 +231,13 @@ export const ComAviso: StoryObj<typeof AuthLayout> = {
     subtitle: 'Acesse sua conta para continuar',
     children: (
       <div className="mt-8">
-        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-body text-red-700">
           E-mail ou senha inválidos. Tente novamente.
         </div>
 
         <form className="flex flex-col gap-4">
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">E-mail</span>
+            <span className="t-label text-gray-700">E-mail</span>
             <input
               type="email"
               placeholder="seuemail@exemplo.com"
@@ -246,7 +246,7 @@ export const ComAviso: StoryObj<typeof AuthLayout> = {
           </label>
 
           <label className="flex flex-col gap-1">
-            <span className="text-sm text-gray-700">Senha</span>
+            <span className="t-label text-gray-700">Senha</span>
             <input
               type="password"
               placeholder="Digite sua senha"
@@ -254,7 +254,7 @@ export const ComAviso: StoryObj<typeof AuthLayout> = {
             />
           </label>
 
-          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700">
+          <button type="button" className="mt-2 h-11 rounded-lg bg-blue-600 text-white text-body font-medium hover:bg-blue-700">
             Entrar
           </button>
         </form>

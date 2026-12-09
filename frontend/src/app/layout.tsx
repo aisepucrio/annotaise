@@ -23,8 +23,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body className={`${montserrat.variable} antialiased`} style={{ fontFamily: 'var(--font-montserrat)' }}>
+    <html lang="pt-BR" className={montserrat.variable}>
+      <body className="antialiased">
         <ReactQueryProvider>
           <LanguageProvider>
             {children}

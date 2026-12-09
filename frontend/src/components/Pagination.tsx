@@ -50,12 +50,12 @@ export default function Pagination({
 
   return (
     <div className="flex items-center justify-center gap-4 mt-6">
-      <div className="flex items-center gap-1 text-sm text-gray-500">
+      <div className="flex items-center gap-1 text-body text-gray-500">
         <span>Itens por página:</span>
         <select
           value={pageSize}
           onChange={(e) => handlePageSizeChange(Number(e.target.value))}
-          className="border border-gray-200 rounded px-1 py-0.5 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-gray-300"
+          className="border border-gray-200 rounded px-1 py-0.5 text-body bg-white focus:outline-none focus:ring-1 focus:ring-gray-300"
         >
           {pageSizeOptions.map((size) => (
             <option key={size} value={size}>
@@ -76,7 +76,7 @@ export default function Pagination({
             <ChevronLeft size={18} />
           </button>
 
-          <span className="text-sm text-gray-600">
+          <span className="text-body text-gray-600">
             {currentPage} / {totalPages}
           </span>
 

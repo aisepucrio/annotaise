@@ -32,7 +32,7 @@ export default function SectionWrapper({
 }: ResponseSectionWrapperProps) {
   const { t, locale } = useTranslations();
 
-  const titleStyle = 'text-xs font-semibold uppercase tracking-wide text-slate-700';
+  const titleStyle = 't-overline text-slate-700';
 
   const orderedElements = useMemo(() => {
     return [...(section?.elements ?? [])]
@@ -59,7 +59,7 @@ export default function SectionWrapper({
     children !== undefined ? (
       children
     ) : orderedElements.length === 0 ? (
-      <p className="py-2 text-sm text-gray-600">{t('answer.section.noQuestions')}</p>
+      <p className="py-2 text-body text-gray-600">{t('answer.section.noQuestions')}</p>
     ) : (
       orderedElements.map((element, index) => {
         const key = element.id ?? `${element.question_type}-${index}`;

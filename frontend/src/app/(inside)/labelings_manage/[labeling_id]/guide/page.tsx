@@ -77,13 +77,13 @@ const GuideTab = forwardRef<GuideTabHandle, GuideTabProps>(({ guideText, onGuide
       <div ref={containerRef} className="flex-1 flex overflow-hidden ">
         <div className="flex flex-col border-r border-gray-200" style={{ width: `${leftWidth}%` }}>
           <div className="px-4 py-3 border-b border-gray-200 bg-white">
-            <h3 className="text-sm font-semibold text-gray-800">{t('labelings.create.guide.editorTitle')}</h3>
+            <h3 className="text-title-4 text-gray-800">{t('labelings.create.guide.editorTitle')}</h3>
           </div>
           <div className="flex-1 overflow-hidden bg-white">
             <textarea
               value={guideText}
               onChange={(e) => onGuideChange(e.target.value)}
-              className="w-full h-full px-4 py-3 text-sm text-gray-800 focus:outline-none resize-none font-mono bg-white"
+              className="w-full h-full px-4 py-3 t-code text-gray-800 focus:outline-none resize-none bg-white"
               placeholder={t('labelings.create.guide.placeholder')}
             />
           </div>
@@ -96,7 +96,7 @@ const GuideTab = forwardRef<GuideTabHandle, GuideTabProps>(({ guideText, onGuide
 
         <div className="flex flex-col bg-white h-full" style={{ width: `${100 - leftWidth}%` }}>
           <div className="px-4 py-3 border-b border-gray-200 bg-white">
-            <h3 className="text-sm font-semibold text-gray-800">{t('labelings.create.guide.previewTitle')}</h3>
+            <h3 className="text-title-4 text-gray-800">{t('labelings.create.guide.previewTitle')}</h3>
           </div>
           <div className="flex-1 p-4 overflow-y-auto">
             {guideText ? (
@@ -104,7 +104,7 @@ const GuideTab = forwardRef<GuideTabHandle, GuideTabProps>(({ guideText, onGuide
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>{guideText}</ReactMarkdown>
               </div>
             ) : (
-              <p className="text-sm text-gray-500 italic">{t('labelings.create.guide.previewEmpty')}</p>
+              <p className="text-body text-gray-500 italic">{t('labelings.create.guide.previewEmpty')}</p>
             )}
           </div>
         </div>

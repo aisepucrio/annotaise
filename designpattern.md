@@ -469,7 +469,7 @@ Ordem dentro do arquivo:
 
 ```bash
 cd frontend
-grep -rnE "text-(xs|sm|base|lg|xl|[0-9]xl)\b|font-bold|text-\[" src/
+grep -rnE "text-(xs|sm|base|md|lg|xl|[0-9]xl)\b|font-(bold|normal|light|extrabold)|leading-|text-\[" src/
 ```
 
 O arquivo refatorado não devolve nada nesse grep.

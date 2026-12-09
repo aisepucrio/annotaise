@@ -31,13 +31,12 @@ export default function LanguageToggle({ collapsed = false }: LanguageToggleProp
             className={cn(
               'relative flex flex-col items-center rounded-md transition',
               'bg-white hover:bg-gray-100',
-              'leading-none',
               isActive ? 'border-blueberry-700' : 'border-transparent',
               isActive &&
                 "after:content-[''] after:absolute after:inset-0 after:rounded-xs after:border after:ring-3  after:ring-blueberry-700 after:pointer-events-none"
             )}
           >
-            <span className="block leading-none">
+            <span className="block">
               <Flag className={cn(collapsed ? 'h-4 w-6' : 'h-8 w-12', 'rounded-xs')} />
             </span>
           </button>

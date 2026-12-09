@@ -23,7 +23,7 @@ export default function ItemSummary({ answers, sections, t, locale }: ItemSummar
   );
 
   if (orderedQuestionSections.length === 0) {
-    return <p className="text-sm text-gray-600">{t('labelings.create.answers.modal.itemSummaryEmpty')}</p>;
+    return <p className="text-body text-gray-600">{t('labelings.create.answers.modal.itemSummaryEmpty')}</p>;
   }
 
   return (

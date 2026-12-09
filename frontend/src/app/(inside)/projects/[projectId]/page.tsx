@@ -193,7 +193,7 @@ export default function ProjectDetailsPage() {
     <div className="flex flex-col h-screen">
       <InnerPageHeader onBack={() => router.push('/labelings_manage')}>
         <>
-          <h1 className="text-xl font-semibold">{project ? project.name : t('projects.detail.loading')}</h1>
+          <h1 className="text-title-2">{project ? project.name : t('projects.detail.loading')}</h1>
           <div className="flex items-center gap-3">
             <Button
               onClick={handleSaveProject}
@@ -216,12 +216,12 @@ export default function ProjectDetailsPage() {
       <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-hidden px-8 py-6">
         <div className="shrink-0 border-l-5 pl-4 border-blueberry-700">
           <div className="mb-6">
-            <h2 className="text-lg font-semibold text-metal-900">{t('projects.detail.infoTitle')}</h2>
-            <p className="text-sm text-metal-500">{t('projects.detail.infoDescription')}</p>
+            <h2 className="text-title-3 text-metal-900">{t('projects.detail.infoTitle')}</h2>
+            <p className="text-body text-metal-500">{t('projects.detail.infoDescription')}</p>
           </div>
 
           {loadingProject ? (
-            <p className="text-sm text-metal-500">{t('projects.detail.loadingProject')}</p>
+            <p className="text-body text-metal-500">{t('projects.detail.loadingProject')}</p>
           ) : project ? (
             <form onSubmit={handleSaveProject} className="space-y-4">
               <Input label={t('projects.detail.nameLabel')} {...register('name', { required: true })} required />
@@ -239,16 +239,16 @@ export default function ProjectDetailsPage() {
         </div>
         <div className="flex min-h-0 flex-1 flex-col border-l-5 pl-4 border-blueberry-700">
           <div className="mb-6 shrink-0">
-            <h2 className="text-lg font-semibold text-metal-900">{t('projects.detail.membersTitle')}</h2>
-            <p className="text-sm text-metal-500">{t('projects.detail.membersDescription')}</p>
+            <h2 className="text-title-3 text-metal-900">{t('projects.detail.membersTitle')}</h2>
+            <p className="text-body text-metal-500">{t('projects.detail.membersDescription')}</p>
           </div>
 
           {loadingMemberships || loadingUsers ? (
-            <p className="text-sm text-metal-500">{t('projects.detail.loadingMembers')}</p>
+            <p className="text-body text-metal-500">{t('projects.detail.loadingMembers')}</p>
           ) : (
             <div className="grid min-h-0 flex-1 grid-cols-1 items-stretch gap-8 lg:grid-cols-[1fr_auto_1fr] lg:grid-rows-[minmax(0,1fr)]">
               <div className="flex min-h-0 flex-col space-y-4">
-                <h3 className="text-sm font-semibold text-metal-900">{t('projects.detail.addMemberTitle')}</h3>
+                <h3 className="text-title-4 text-metal-900">{t('projects.detail.addMemberTitle')}</h3>
 
                 <form onSubmit={handleAddMember} className="space-y-4">
                   <Select
@@ -297,7 +297,7 @@ export default function ProjectDetailsPage() {
               <div className="hidden lg:block w-px bg-metal-200 self-stretch" />
 
               <div className="flex min-h-0 flex-col space-y-4">
-                <h3 className="text-sm font-semibold text-metal-900">
+                <h3 className="text-title-4 text-metal-900">
                   {t('projects.detail.currentMembersTitle')} ({membershipsCount ?? membershipList.length})
                 </h3>
 
@@ -312,8 +312,8 @@ export default function ProjectDetailsPage() {
                         <li key={membership.id} className="p-3 rounded-lg hover:bg-metal-50/50 transition-colors">
                           <div className="space-y-2">
                             <div>
-                              <p className="text-sm font-medium text-metal-900">{userName}</p>
-                              <p className="text-xs text-metal-500">
+                              <p className="text-body font-medium text-metal-900">{userName}</p>
+                              <p className="text-caption text-metal-500">
                                 {membership.user_detail?.email ?? t('projects.detail.emailNotAvailable')}
                               </p>
                             </div>

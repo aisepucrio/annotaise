@@ -144,7 +144,7 @@ export default function LabelingsPage() {
         key="back"
         type="button"
         onClick={() => router.push('/labelings_manage')}
-        className="col-span-full flex w-fit items-center gap-1 text-sm text-gray-500 transition-colors cursor-pointer hover:text-gray-800"
+        className="col-span-full flex w-fit items-center gap-1 text-body font-medium text-gray-500 transition-colors cursor-pointer hover:text-gray-800"
       >
         <ArrowLeft size={16} />
         {t('labelings.manage.backToRoot')}
@@ -239,7 +239,7 @@ export default function LabelingsPage() {
                   setFilter(option);
                   setFilterMenuOpen(false);
                 }}
-                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-sm text-gray-700 hover:bg-metal-50"
+                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-body font-medium text-gray-700 hover:bg-metal-50"
               >
                 {t(`labelings.manage.filter.${option}`)}
                 {filter === option && <Check size={16} className="text-blueberry-700" />}
@@ -259,7 +259,7 @@ export default function LabelingsPage() {
             onClick={() => setOpenCreateProjectModal(true)}
             variant="normal"
             fill={false}
-            className="px-4 py-2 shadow-md text-sm"
+            className="px-4 py-2 shadow-md text-body font-medium"
           >
             {t('projects.createButton')}
           </Button>
@@ -300,6 +300,6 @@ export default function LabelingsPage() {
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
-    <h2 className="col-span-full mt-2 text-sm font-semibold uppercase tracking-wide text-gray-500">{children}</h2>
+    <h2 className="col-span-full mt-2 t-overline text-gray-500">{children}</h2>
   );
 }

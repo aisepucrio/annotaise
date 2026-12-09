@@ -71,7 +71,7 @@ export default function Modal({
           onClick={(e) => e.stopPropagation()}
         >
           <div className="relative shrink-0">
-            <h2 className="text-xl font-semibold text-left" style={{ color: 'var(--metal-900)' }}>
+            <h2 className="text-title-2 text-left" style={{ color: 'var(--metal-900)' }}>
               {title}
             </h2>
             {!hideCloseButton && (
@@ -95,7 +95,7 @@ export default function Modal({
 
           {subtitle && (
             <div className="py-3 text-left shrink-0">
-              <div className="text-md font-medium" style={{ color: 'var(--metal-700)' }}>
+              <div className="text-title-4 font-regular" style={{ color: 'var(--metal-700)' }}>
                 {subtitle}
               </div>
             </div>
@@ -103,7 +103,7 @@ export default function Modal({
 
           {description && (
             <div className=" py-2 text-left shrink-0">
-              <div className="text-sm" style={{ color: 'var(--metal-500)' }}>
+              <div className="text-body" style={{ color: 'var(--metal-500)' }}>
                 {description}
               </div>
             </div>

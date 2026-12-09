@@ -113,7 +113,7 @@ export default function AcceptInvitationPage() {
     >
       {(inviteError || inviteBlocked) && (
         <div className="flex flex-col items-center justify-center py-8">
-          <p className="text-lg text-center text-gray-700">
+          <p className="text-body-lg text-center text-gray-700">
             {inviteError || (invitation?.is_used ? t('invitation.error.alreadyUsed') : t('invitation.error.expired'))}
           </p>
         </div>

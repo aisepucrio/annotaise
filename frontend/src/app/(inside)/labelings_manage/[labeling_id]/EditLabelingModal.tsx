@@ -135,7 +135,7 @@ export default function EditLabelingModal({ open, labeling, project, onClose, on
       maxWidth="md"
     >
       {!labeling ? (
-        <p className="text-sm text-metal-600">{t('labelings.create.edit.loadError')}</p>
+        <p className="text-body text-metal-600">{t('labelings.create.edit.loadError')}</p>
       ) : (
         <>
           <div className="space-y-6">
@@ -186,16 +186,16 @@ export default function EditLabelingModal({ open, labeling, project, onClose, on
 
             {anonymousUrl && (
               <div>
-                <label className="mb-1 block text-sm font-medium text-metal-900">
+                <label className="mb-1 block t-label text-metal-900">
                   {t('labelings.create.edit.anonymousUrlLabel')}
                 </label>
-                <p className="mb-2 text-xs text-metal-600">{t('labelings.create.edit.anonymousUrlDescription')}</p>
+                <p className="mb-2 text-caption text-metal-600">{t('labelings.create.edit.anonymousUrlDescription')}</p>
                 <div className="flex items-center gap-2">
                   <input
                     readOnly
                     value={anonymousUrl}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="flex-1 rounded-lg border border-metal-200 bg-metal-50 px-3 py-2 text-sm text-metal-700"
+                    className="flex-1 rounded-lg border border-metal-200 bg-metal-50 px-3 py-2 text-body text-metal-700"
                   />
                   <Button
                     type="button"
@@ -222,7 +222,7 @@ export default function EditLabelingModal({ open, labeling, project, onClose, on
                 className="shrink-0"
               />
             <div className="flex items-center gap-1">
-              <label htmlFor="block-section-back" className="cursor-pointer text-sm font-medium text-metal-900">
+              <label htmlFor="block-section-back" className="cursor-pointer t-label text-metal-900">
                         {t('labelings.upload.decisionSection')}
               </label>
             </div>

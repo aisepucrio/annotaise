@@ -60,10 +60,10 @@ export default function ConfirmDeleteModal({
   return (
     <Modal open={open} onClose={onClose} title={title} maxWidth="sm">
       <div className="space-y-4">
-        <div className="text-sm text-metal-700">{resolvedDescription}</div>
+        <div className="text-body text-metal-700">{resolvedDescription}</div>
 
         <div className="space-y-2">
-          <p className="text-sm text-metal-700">
+          <p className="text-body text-metal-700">
             {t('confirmDelete.promptPrefix')} <strong className="text-metal-900">{itemName}</strong> {t('confirmDelete.promptSuffix')}
           </p>
           <Input

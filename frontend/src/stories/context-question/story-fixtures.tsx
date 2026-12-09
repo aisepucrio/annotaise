@@ -122,7 +122,7 @@ export function PageTypeRows({ children }: { children: React.ReactNode }) {
 export function StoryPanel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="min-w-0 rounded-xl border border-metal-100 bg-white p-4">
-      <h3 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-700">{title}</h3>
+      <h3 className="mb-3 t-overline text-slate-700">{title}</h3>
       <div>{children}</div>
     </section>
   );

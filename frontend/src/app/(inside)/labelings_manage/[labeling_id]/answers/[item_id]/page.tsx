@@ -91,14 +91,14 @@ export default function AnswersTab({
     <div className="mx-auto flex h-full min-h-0 max-w-6xl flex-col pt-2">
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex flex-col">
-          <label className="text-sm font-semibold text-gray-800">{t('labelings.create.answers.responderLabel')}</label>
+          <label className="t-label text-gray-800">{t('labelings.create.answers.responderLabel')}</label>
           <select
             value={selectedResponder === 'all' ? 'all' : String(selectedResponder)}
             onChange={(event) => {
               const value = event.target.value;
               onResponderChange(value === 'all' ? 'all' : Number(value));
             }}
-            className="mt-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
+            className="mt-1 rounded-lg border border-gray-300 bg-white px-3 py-2 text-body text-gray-800 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="all">{t('labelings.create.answers.responderAll')}</option>
             {responderOptions.map((option) => (
@@ -110,7 +110,7 @@ export default function AnswersTab({
         </div>
 
         <div className="ml-auto flex items-center gap-2">
-          <span className="text-sm text-gray-600">
+          <span className="text-body text-gray-600">
             {answersCount ?? groupedFilteredItems.length}{' '}
             {(answersCount ?? groupedFilteredItems.length) === 1
               ? t('labelings.create.answers.itemCountSingle')
@@ -121,9 +121,9 @@ export default function AnswersTab({
 
       <div className="mt-4 min-h-0 flex-1 overflow-y-auto pr-2">
         {answersLoading ? (
-          <p className="text-sm text-gray-500">{t('labelings.create.answers.loading')}</p>
+          <p className="text-body text-gray-500">{t('labelings.create.answers.loading')}</p>
         ) : groupedFilteredItems.length === 0 ? (
-          <p className="text-sm text-gray-600">
+          <p className="text-body text-gray-600">
             {totalAnswers === 0 ? t('labelings.create.answers.emptyAll') : t('labelings.create.answers.emptyUser')}
           </p>
         ) : (
@@ -138,12 +138,12 @@ export default function AnswersTab({
                 <GridItemCard key={group.key} index={index}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
-                      <p className="text-sm font-semibold text-blue-900">{itemLabel}</p>
-                      <p className="text-sm text-gray-800">
+                      <p className="text-title-4 text-blue-900">{itemLabel}</p>
+                      <p className="text-body text-gray-800">
                         {answeredCount}{' '}
                         {answeredCount === 1 ? t('labelings.create.answers.countSingle') : t('labelings.create.answers.countPlural')}
                       </p>
-                      <p className="text-xs text-gray-500">{answeredAt}</p>
+                      <p className="text-caption text-gray-500">{answeredAt}</p>
                     </div>
 
                     <Button

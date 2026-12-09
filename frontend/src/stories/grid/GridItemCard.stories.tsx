@@ -10,8 +10,8 @@ const meta = {
     index: 0,
     children: (
       <div className="p-4">
-        <h3 className="font-bold text-lg mb-2">Projeto Atlas</h3>
-        <p className="text-gray-600 text-sm">Card base para conteúdo de páginas internas.</p>
+        <h3 className="text-title-3 mb-2">Projeto Atlas</h3>
+        <p className="text-gray-600 text-body">Card base para conteúdo de páginas internas.</p>
       </div>
     ),
   },
@@ -43,8 +43,8 @@ export const WithCustomBorderColor: Story = {
     borderColor: 'var(--green-blueberry)',
     children: (
       <div className="p-4">
-        <h3 className="font-bold text-lg mb-2">Completed labeling</h3>
-        <p className="text-gray-600 text-sm">Use `borderColor` to override the default alternating border.</p>
+        <h3 className="text-title-3 mb-2">Completed labeling</h3>
+        <p className="text-gray-600 text-body">Use `borderColor` to override the default alternating border.</p>
       </div>
     ),
   },
@@ -62,8 +62,8 @@ export const AlternatingBordersInGrid: Story = {
         {Array.from({ length: 6 }).map((_, index) => (
           <GridItemCard key={index} index={index}>
             <div className="p-4">
-              <h3 className="font-semibold mb-2">Item {index + 1}</h3>
-              <p className="text-sm text-gray-600">Border colors alternate according to row and column position.</p>
+              <h3 className="text-title-4 mb-2">Item {index + 1}</h3>
+              <p className="text-body text-gray-600">Border colors alternate according to row and column position.</p>
             </div>
           </GridItemCard>
         ))}
@@ -77,12 +77,12 @@ export const CustomContent: Story = {
     <div className="w-[360px]">
       <GridItemCard index={0}>
         <div className="p-4">
-          <h3 className="font-bold text-lg mb-3">Team assignment</h3>
+          <h3 className="text-title-3 mb-3">Team assignment</h3>
           <div className="flex flex-wrap gap-2 mb-3">
-            <span className="rounded-full bg-blue-100 px-2 py-1 text-xs text-blue-800">Owner</span>
-            <span className="rounded-full bg-green-100 px-2 py-1 text-xs text-green-800">Active</span>
+            <span className="rounded-full bg-blue-100 px-2 py-1 text-caption text-blue-800">Owner</span>
+            <span className="rounded-full bg-green-100 px-2 py-1 text-caption text-green-800">Active</span>
           </div>
-          <p className="text-sm text-gray-600">The component is intentionally generic and can host any card-like content.</p>
+          <p className="text-body text-gray-600">The component is intentionally generic and can host any card-like content.</p>
         </div>
       </GridItemCard>
     </div>

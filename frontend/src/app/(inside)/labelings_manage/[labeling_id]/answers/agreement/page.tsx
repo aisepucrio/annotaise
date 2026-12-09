@@ -53,7 +53,7 @@ export default function AgreementTab({ labelingId, structureSections }: Agreemen
 
   return (
     <div className="mx-auto mt-2 max-w-6xl space-y-6 pb-12">
-      <p className="px-4 text-sm text-gray-600">{t('labelings.create.reliability.intro')}</p>
+      <p className="px-4 text-body text-gray-600">{t('labelings.create.reliability.intro')}</p>
 
       {questions.map((question) => (
         <QuestionReliabilityCard
@@ -71,7 +71,7 @@ export default function AgreementTab({ labelingId, structureSections }: Agreemen
 function TabMessage({ children }: { children: React.ReactNode }) {
   return (
     <div className="mx-auto mt-2 max-w-6xl px-4">
-      <p className="text-sm text-gray-500">{children}</p>
+      <p className="text-body text-gray-500">{children}</p>
     </div>
   );
 }
@@ -95,13 +95,13 @@ function QuestionReliabilityCard({
         <div className="prose prose-sm min-w-0 max-w-none flex-1 text-gray-900">
           <ReactMarkdown remarkPlugins={[remarkGfm]}>{label}</ReactMarkdown>
         </div>
-        <span className="shrink-0 text-xs text-gray-500">
+        <span className="shrink-0 text-caption text-gray-500">
           {t(`labelings.create.reliability.scale.${question.scale}`)}
         </span>
       </header>
 
       {!hasData ? (
-        <p className="mt-3 text-sm text-gray-500">{t('labelings.create.reliability.noOverlap')}</p>
+        <p className="mt-3 text-body text-gray-500">{t('labelings.create.reliability.noOverlap')}</p>
       ) : (
         <>
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
@@ -135,7 +135,7 @@ function QuestionReliabilityCard({
             />
           </div>
 
-          <footer className="mt-3 space-y-1 text-xs text-gray-500">
+          <footer className="mt-3 space-y-1 text-caption text-gray-500">
             <p>
               {t('labelings.create.reliability.basis', {
                 items: question.items_considered,
@@ -171,19 +171,19 @@ function MetricTile({
 
   return (
     <div className="rounded-lg bg-slate-50 px-3 py-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">{title}</p>
-      <p className="mt-1 text-2xl font-semibold text-blueberry-900">
+      <p className="t-overline text-slate-700">{title}</p>
+      <p className="mt-1 text-metric-lg t-tabular text-blueberry-900">
         {value == null ? '—' : formatter.format(value)}
       </p>
       {hasInterval ? (
-        <p className="text-xs text-gray-500">
+        <p className="text-caption text-gray-500">
           {t('labelings.create.reliability.ci', {
             low: formatter.format(estimate.ci_low as number),
             high: formatter.format(estimate.ci_high as number),
           })}
         </p>
       ) : null}
-      <p className="mt-1 text-xs text-gray-400">{hint}</p>
+      <p className="mt-1 text-caption text-gray-400">{hint}</p>
     </div>
   );
 }

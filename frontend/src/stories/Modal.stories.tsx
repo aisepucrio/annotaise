@@ -141,7 +141,7 @@ export const WithFormattedText: Story = {
           O título, subtítulo e descrição aceitam <code>ReactNode</code>, permitindo formatação rica.
         </p>
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-          <p className="text-sm text-blue-900">Use negrito, itálico, links e outros elementos HTML.</p>
+          <p className="text-body text-blue-900">Use negrito, itálico, links e outros elementos HTML.</p>
         </div>
       </div>
     ),
@@ -162,30 +162,30 @@ export const WithForm: Story = {
     children: (
       <div className="space-y-4">
         <div>
-          <label className="text-sm font-medium block mb-1" style={{ color: 'var(--metal-700)' }}>
+          <label className="t-label block mb-1" style={{ color: 'var(--metal-700)' }}>
             Nome
           </label>
           <input
             type="text"
             placeholder="Seu nome"
-            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none"
+            className="w-full border rounded-md px-3 py-2 text-body focus:outline-none"
             style={{ borderColor: 'var(--metal-200)' }}
           />
         </div>
         <div>
-          <label className="text-sm font-medium block mb-1" style={{ color: 'var(--metal-700)' }}>
+          <label className="t-label block mb-1" style={{ color: 'var(--metal-700)' }}>
             Email
           </label>
           <input
             type="email"
             placeholder="seu@email.com"
-            className="w-full border rounded-md px-3 py-2 text-sm focus:outline-none"
+            className="w-full border rounded-md px-3 py-2 text-body focus:outline-none"
             style={{ borderColor: 'var(--metal-200)' }}
           />
         </div>
         <div className="flex justify-end gap-3 mt-6">
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--blueberry-700)',
               backgroundColor: 'var(--metal-50)',
@@ -194,7 +194,7 @@ export const WithForm: Story = {
             Cancelar
           </button>
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--metal-50)',
               backgroundColor: 'var(--blueberry-700)',
@@ -223,12 +223,12 @@ export const WithoutCloseButton: Story = {
     onClose: () => {},
     children: (
       <div className="space-y-4">
-        <p className="text-sm" style={{ color: 'var(--metal-700)' }}>
+        <p className="text-body" style={{ color: 'var(--metal-700)' }}>
           Tem certeza que deseja continuar? Esta ação não pode ser desfeita.
         </p>
         <div className="flex justify-end gap-3 mt-6">
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--blueberry-700)',
               backgroundColor: 'var(--metal-50)',
@@ -237,7 +237,7 @@ export const WithoutCloseButton: Story = {
             Cancelar
           </button>
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--metal-50)',
               backgroundColor: 'var(--red-blueberry)',
@@ -264,12 +264,12 @@ export const SmallModal: Story = {
     onClose: () => {},
     children: (
       <div className="space-y-4">
-        <p className="text-sm text-center" style={{ color: 'var(--metal-700)' }}>
+        <p className="text-body text-center" style={{ color: 'var(--metal-700)' }}>
           Deseja realmente excluir este item?
         </p>
         <div className="flex justify-center gap-3">
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--blueberry-700)',
               backgroundColor: 'var(--metal-50)',
@@ -278,7 +278,7 @@ export const SmallModal: Story = {
             Cancelar
           </button>
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--metal-50)',
               backgroundColor: 'var(--red-blueberry)',
@@ -306,7 +306,7 @@ export const LargeModalWithScroll: Story = {
     onClose: () => {},
     children: (
       <div className="space-y-4">
-        <div className="space-y-3 text-sm" style={{ color: 'var(--metal-700)' }}>
+        <div className="space-y-3 text-body" style={{ color: 'var(--metal-700)' }}>
           <p>
             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
             Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
@@ -336,7 +336,7 @@ export const LargeModalWithScroll: Story = {
         </div>
         <div className="flex justify-end gap-3 pt-4">
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--blueberry-700)',
               backgroundColor: 'var(--metal-50)',
@@ -345,7 +345,7 @@ export const LargeModalWithScroll: Story = {
             Recusar
           </button>
           <button
-            className="px-4 py-2 rounded-lg text-sm"
+            className="px-4 py-2 rounded-lg text-body font-medium"
             style={{
               color: 'var(--metal-50)',
               backgroundColor: 'var(--blueberry-700)',

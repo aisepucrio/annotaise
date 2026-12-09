@@ -66,7 +66,7 @@ function AdminForm({ element, onUpdate, t, compact = false }: AdminQuestionModul
           onChange={(event) => updateRange({ start_label: event.target.value })}
           placeholder={t('labelings.create.questionType.range.startLabelPlaceholder')}
         />
-        <span className={`text-sm text-metal-700 ${compact ? '' : 'pb-3'}`}>{t('labelings.create.questionType.range.to')}</span>
+        <span className={`text-body text-metal-700 ${compact ? '' : 'pb-3'}`}>{t('labelings.create.questionType.range.to')}</span>
         <Select
           label={compact ? undefined : t('labelings.create.questionType.range.endValueLabel')}
           value={String(end)}
@@ -81,7 +81,7 @@ function AdminForm({ element, onUpdate, t, compact = false }: AdminQuestionModul
         />
       </div>
 
-      <p className="text-xs text-gray-600">
+      <p className="text-caption text-gray-600">
         {t('labelings.create.questionType.range.summary', {
           min: start,
           max: end,
@@ -144,13 +144,13 @@ function UserLabeling({ element, value, onChange }: UserQuestionModuleProps) {
       <div className="inline-grid min-w-full items-center gap-x-3 gap-y-4" style={{ gridTemplateColumns }}>
         {startLabel ? <div /> : null}
         {options.map((option) => (
-          <div key={`scale-label-${option}`} className="text-center text-sm font-medium text-metal-900">
+          <div key={`scale-label-${option}`} className="text-center text-body font-medium t-tabular text-metal-900">
             {option}
           </div>
         ))}
         {endLabel ? <div /> : null}
 
-        {startLabel ? <div className="text-right text-base text-metal-900">{startLabel}</div> : null}
+        {startLabel ? <div className="text-right text-body text-metal-900">{startLabel}</div> : null}
         {options.map((option) => (
           <div key={`scale-option-${option}`} className="flex items-center justify-center">
             <Checkbox
@@ -164,7 +164,7 @@ function UserLabeling({ element, value, onChange }: UserQuestionModuleProps) {
             />
           </div>
         ))}
-        {endLabel ? <div className="text-left text-base text-metal-900">{endLabel}</div> : null}
+        {endLabel ? <div className="text-left text-body text-metal-900">{endLabel}</div> : null}
       </div>
     </div>
   );

@@ -58,7 +58,7 @@ export default function ProgressBar({
         </div>
         {label && (
           <span
-            className={`absolute inset-0 flex items-center justify-center text-sm font-medium pointer-events-none px-2 truncate ${labelClassName}`}
+            className={`absolute inset-0 flex items-center justify-center text-body font-medium pointer-events-none px-2 truncate ${labelClassName}`}
           >
             {label}
           </span>

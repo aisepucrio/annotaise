@@ -42,17 +42,17 @@ export const Variations: StoryObj<typeof PageHeader> = {
   render: () => (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Apenas título</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Apenas título</p>
         <PageHeader page_title="Dashboard" />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Com descrição</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Com descrição</p>
         <PageHeader page_title="Projetos" description="Gerencie seus projetos de anotação" />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Com tooltip</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Com tooltip</p>
         <PageHeader
           page_title="Configurações"
           description="Configure as preferências do sistema"
@@ -61,7 +61,7 @@ export const Variations: StoryObj<typeof PageHeader> = {
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Completo (título, descrição e tooltip)</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Completo (título, descrição e tooltip)</p>
         <PageHeader
           page_title="Usuários"
           description="Gerencie usuários e permissões"
@@ -94,17 +94,17 @@ export const TitleLengths: StoryObj<typeof PageHeader> = {
   render: () => (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Título curto</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Título curto</p>
         <PageHeader page_title="Dashboard" description="Visão geral das métricas" />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Título médio</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Título médio</p>
         <PageHeader page_title="Gerenciamento de Projetos" description="Acompanhe o progresso dos seus projetos" />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Título longo</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Título longo</p>
         <PageHeader
           page_title="Sistema de Gestão e Anotação de Dados Complexos"
           description="Plataforma completa para anotação colaborativa de grandes volumes de dados"
@@ -131,7 +131,7 @@ export const UsageContexts: StoryObj<typeof PageHeader> = {
   render: () => (
     <div className="flex flex-col gap-6">
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Página inicial</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Página inicial</p>
         <PageHeader
           page_title="Dashboard"
           description="Bem-vindo de volta! Aqui está um resumo das suas atividades"
@@ -140,12 +140,12 @@ export const UsageContexts: StoryObj<typeof PageHeader> = {
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Página de listagem</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Página de listagem</p>
         <PageHeader page_title="Anotações" description="123 anotações encontradas" />
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Página de criação</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Página de criação</p>
         <PageHeader
           page_title="Novo Projeto"
           description="Preencha os dados abaixo para criar um novo projeto"
@@ -154,7 +154,7 @@ export const UsageContexts: StoryObj<typeof PageHeader> = {
       </div>
 
       <div>
-        <p className="text-sm text-gray-600 mb-2 ml-5">Página de detalhes</p>
+        <p className="text-body text-gray-600 mb-2 ml-5">Página de detalhes</p>
         <PageHeader
           page_title="Projeto: Análise de Sentimentos"
           description="Criado em 15/01/2026 • Última atualização há 2 horas"

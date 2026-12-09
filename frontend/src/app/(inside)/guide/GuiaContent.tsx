@@ -32,9 +32,9 @@ export default function GuiaContent({ pt, en }: GuiaContentProps) {
           <article
             className="prose prose-slate max-w-none
               prose-headings:scroll-mt-4 prose-headings:text-blueberry-900
-              prose-h1:text-2xl
-              prose-h2:mt-10 prose-h2:border-t prose-h2:border-metal-100 prose-h2:pt-6 prose-h2:text-xl
-              prose-h3:text-lg
+              prose-h1:text-title-1
+              prose-h2:mt-10 prose-h2:border-t prose-h2:border-metal-100 prose-h2:pt-6 prose-h2:text-title-2
+              prose-h3:text-title-3
               prose-p:text-metal-700
               prose-a:text-blueberry-500 prose-a:no-underline hover:prose-a:underline
               prose-strong:text-metal-900

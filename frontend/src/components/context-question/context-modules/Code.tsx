@@ -14,7 +14,7 @@ function CodeContextValue({ value }: { value: string }) {
   }, [value]);
 
   return (
-    <pre className="m-0 overflow-x-auto rounded-md text-sm">
+    <pre className="m-0 overflow-x-auto rounded-md t-code">
       <code ref={codeRef} />
     </pre>
   );

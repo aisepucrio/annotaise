@@ -35,7 +35,7 @@ export default function QuestionWrapper({
   return (
     <>
       <div className="mt-12 mb-0 text-left">
-        <div className="inline-block text-md font-normal text-metal-900">
+        <div className="inline-block text-body-lg text-metal-900">
           <div className="flex items-center gap-1 p-1">
             <MarkdownContent>{questionText}</MarkdownContent>
             {element.required ? <span className="text-red-400">*</span> : null}

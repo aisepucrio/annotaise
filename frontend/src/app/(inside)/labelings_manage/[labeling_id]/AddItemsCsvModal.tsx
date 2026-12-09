@@ -136,7 +136,7 @@ export default function AddItemsCsvModal({ open, onClose, onConfirm }: AddItemsC
             {t('labelings.upload.button')}
           </Button>
 
-          <p className="text-xs text-gray-600">
+          <p className="text-caption text-gray-600">
             {selectedFile
               ? t('labelings.upload.selectedFile', {
                   name: selectedFile.name,
@@ -145,7 +145,7 @@ export default function AddItemsCsvModal({ open, onClose, onConfirm }: AddItemsC
           </p>
 
           {isAnalyzingFile && (
-            <div className="flex items-center gap-2 text-xs text-gray-500">
+            <div className="flex items-center gap-2 text-caption text-gray-500">
               <Loader2 className="h-4 w-4 animate-spin" />
               {t('labelings.upload.analyzing')}
             </div>
@@ -153,7 +153,7 @@ export default function AddItemsCsvModal({ open, onClose, onConfirm }: AddItemsC
         </div>
 
         {hasEmptyFields && (
-          <div className="mt-4 rounded-lg border border-red-blueberry bg-red-50 px-3 py-2 text-sm text-red-blueberry">
+          <div className="mt-4 rounded-lg border border-red-blueberry bg-red-50 px-3 py-2 text-body text-red-blueberry">
             <TriangleAlert className="inline-block mr-1 mb-0.5 w-4 h-4" />
             {t('labelings.upload.emptyFields.textStart')} <strong>{t('labelings.upload.emptyFields.highlightEmpty')}</strong>{' '}
             {t('labelings.upload.emptyFields.textMiddle')} <strong>{t('labelings.upload.emptyFields.highlightMissingInfo')}</strong>;{' '}

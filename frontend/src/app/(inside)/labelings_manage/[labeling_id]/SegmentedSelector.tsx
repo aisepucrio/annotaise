@@ -48,7 +48,7 @@ export default function SegmentedSelector<TValue extends string>({
             role="tab"
             aria-selected={isActive}
             onClick={() => onChange(option.value)}
-            className={`relative z-10 h-11 w-full text-sm font-semibold transition-colors duration-300 ${
+            className={`relative z-10 h-11 w-full text-body font-medium transition-colors duration-300 ${
               isActive ? 'text-white' : 'text-gray-700 hover:bg-gray-100 hover:text-blueberry-700'
             }`}
           >

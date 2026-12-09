@@ -101,15 +101,15 @@ function AssignTabView({
     return (
       <div className="w-[80%] mx-auto mt-2">
         <div className="rounded-lg border border-gray-200 p-4">
-          <label className="mb-1 block text-sm font-medium text-gray-900">{t('labelings.create.edit.anonymousUrlLabel')}</label>
-          <p className="mb-2 text-xs text-gray-600">{t('labelings.create.edit.anonymousUrlDescription')}</p>
+          <label className="mb-1 block t-label text-gray-900">{t('labelings.create.edit.anonymousUrlLabel')}</label>
+          <p className="mb-2 text-caption text-gray-600">{t('labelings.create.edit.anonymousUrlDescription')}</p>
           {anonymousUrl ? (
             <div className="flex items-center gap-2">
               <input
                 readOnly
                 value={anonymousUrl}
                 onFocus={(e) => e.currentTarget.select()}
-                className="flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700"
+                className="flex-1 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-body text-gray-700"
               />
               <Button
                 type="button"
@@ -122,7 +122,7 @@ function AssignTabView({
               </Button>
             </div>
           ) : (
-            <p className="text-sm text-gray-500">{t('labelings.create.assign.anonymousUrlUnavailable')}</p>
+            <p className="text-body text-gray-500">{t('labelings.create.assign.anonymousUrlUnavailable')}</p>
           )}
         </div>
       </div>
@@ -134,7 +134,7 @@ function AssignTabView({
       <div className="w-[80%] mx-auto flex h-full min-h-0 flex-col gap-4 pt-2">
         <div className=" border-b-3 border-gray-300 p-3 space-y-3">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-medium text-gray-900">{t('labelings.create.assign.addTitle')}</p>
+            <p className="text-body font-medium text-gray-900">{t('labelings.create.assign.addTitle')}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
             <SearchableSelect
@@ -168,9 +168,9 @@ function AssignTabView({
         </div>
 
         {membershipLoading ? (
-          <p className="text-sm text-gray-500">{t('labelings.create.assign.loading')}</p>
+          <p className="text-body text-gray-500">{t('labelings.create.assign.loading')}</p>
         ) : memberships.length === 0 ? (
-          <p className="text-sm text-gray-600">{t('labelings.create.assign.empty')}</p>
+          <p className="text-body text-gray-600">{t('labelings.create.assign.empty')}</p>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col w-[98%] mx-auto">
             <div className="min-h-0 flex-1 space-y-2 overflow-y-auto pr-2">
@@ -191,8 +191,8 @@ function AssignTabView({
                     <div className="flex items-center gap-2">
                       <Users size={16} className="text-blue-900" />
                       <div>
-                        <p className="text-sm font-medium text-gray-900">{fullName || membership.email}</p>
-                        <p className="text-xs text-gray-500">{membership.email}</p>
+                        <p className="text-body font-medium text-gray-900">{fullName || membership.email}</p>
+                        <p className="text-caption text-gray-500">{membership.email}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2 flex-wrap md:flex-nowrap md:justify-end">
@@ -208,14 +208,14 @@ function AssignTabView({
                           containerClassName="w-auto min-w-[150px]"
                         />
                       ) : (
-                        <span className="min-w-[150px] whitespace-nowrap rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center text-sm font-medium text-gray-900">
+                        <span className="min-w-[150px] whitespace-nowrap rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-center text-body font-medium text-gray-900">
                           {roleLabels[membership.role] ?? membership.role}
                         </span>
                       )}
 
                       <span
                         title={t('labelings.create.assign.itemsDoneTooltip', { count: itemsDone })}
-                        className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-700"
+                        className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-body text-gray-700"
                       >
                         <ClipboardCheck size={16} className="text-blue-900" />
                         <span className="text-gray-500">{t('labelings.create.assign.itemsDone')}:</span>

@@ -24,7 +24,7 @@ export default function ContextWrapper({ element, payload, t: tProp }: UserConte
   return (
     <>
       <div className="mt-12 mb-0 text-left">
-        <div className="inline-block text-md font-normal text-metal-900">
+        <div className="inline-block text-body-lg text-metal-900">
           <div className="p-1">
             <MarkdownContent>{contextLabel}</MarkdownContent>
           </div>

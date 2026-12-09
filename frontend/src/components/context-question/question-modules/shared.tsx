@@ -156,7 +156,7 @@ export function computeStats(values: number[]): SummaryStats {
 
 export function SummaryTitle({ children }: { children: ReactNode }) {
   return (
-    <div className="text-xs font-semibold" style={{ color: SUMMARY_COLORS.textStrong }}>
+    <div className="text-caption font-medium" style={{ color: SUMMARY_COLORS.textStrong }}>
       {children}
     </div>
   );
@@ -164,7 +164,7 @@ export function SummaryTitle({ children }: { children: ReactNode }) {
 
 export function SummaryEmptyState({ text }: { text: string }) {
   return (
-    <p className="text-sm" style={{ color: SUMMARY_COLORS.textSoft }}>
+    <p className="text-body" style={{ color: SUMMARY_COLORS.textSoft }}>
       {text}
     </p>
   );
@@ -180,7 +180,7 @@ export function SummaryBarChart({ items, total }: { items: SummaryBarItem[]; tot
 
         return (
           <div key={item.label} className="space-y-1">
-            <div className="flex items-center justify-between text-xs" style={{ color: SUMMARY_COLORS.textStrong }}>
+            <div className="flex items-center justify-between text-caption" style={{ color: SUMMARY_COLORS.textStrong }}>
               <span className="max-w-[65%] truncate" title={item.label}>
                 {item.label}
               </span>
@@ -222,7 +222,7 @@ export function SummaryStatsGrid({
   ];
 
   return (
-    <div className="grid grid-cols-2 gap-2 text-xs" style={{ color: SUMMARY_COLORS.textSoft }}>
+    <div className="grid grid-cols-2 gap-2 text-caption" style={{ color: SUMMARY_COLORS.textSoft }}>
       {items.map((item) => (
         <div
           key={item.label}
@@ -232,10 +232,10 @@ export function SummaryStatsGrid({
             backgroundColor: SUMMARY_COLORS.surfaceMuted,
           }}
         >
-          <p className="text-[11px] uppercase tracking-wide" style={{ color: SUMMARY_COLORS.textSoft }}>
+          <p className="t-overline" style={{ color: SUMMARY_COLORS.textSoft }}>
             {item.label}
           </p>
-          <p className="text-sm font-semibold" style={{ color: SUMMARY_COLORS.textStrong }}>
+          <p className="text-body font-semibold t-tabular" style={{ color: SUMMARY_COLORS.textStrong }}>
             {item.value}
           </p>
         </div>

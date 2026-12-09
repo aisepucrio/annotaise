@@ -75,12 +75,12 @@ export default function IndividualLabelingCard({
       <h3
         className={`${
           isComplete ? 'text-green-blueberry' : isLate ? 'text-red-blueberry' : 'text-black'
-        } font-semibold leading-tight pr-10`}
+        } text-title-3 pr-10`}
       >
         {title}
       </h3>
 
-      <h3 className="text-gray-500 font-semibold leading-tight pr-10">{project}</h3>
+      <h3 className="text-gray-500 text-title-3 pr-10">{project}</h3>
 
       <div className="mt-2 h-0.75 rounded-full bg-metal-50" />
 

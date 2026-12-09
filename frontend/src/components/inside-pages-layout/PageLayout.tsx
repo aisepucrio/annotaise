@@ -115,7 +115,7 @@ export default function PageLayout({
                   disabled={buttonDisabled}
                   variant="normal"
                   fill={false}
-                  className="px-4 py-2 shadow-md text-sm"
+                  className="px-4 py-2 shadow-md"
                 >
                   {buttonText}
                 </Button>
@@ -131,7 +131,7 @@ export default function PageLayout({
             <div className="flex min-h-0 flex-1 flex-col">
               <div className="min-h-0 flex-1 overflow-y-auto pr-2">
                 <GridLayout minColumnWidth={minColumnWidth}>{children}</GridLayout>
-                {message && <p className="col-span-full text-sm text-gray-500">{message}</p>}
+                {message && <p className="col-span-full text-body text-gray-500">{message}</p>}
                 {footer}
               </div>
             </div>

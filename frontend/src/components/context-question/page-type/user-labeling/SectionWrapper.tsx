@@ -21,7 +21,7 @@ export default function SectionWrapper({ section, payload, answers, onAnswerChan
   return (
     <article className={className}>
       <div className="text-center">
-        <div className="relative inline-block border-b-3 border-blueberry-700 p-1 text-xl font-normal text-metal-900">
+        <div className="relative inline-block border-b-3 border-blueberry-700 p-1 text-title-2 text-metal-900">
           <MarkdownContent inline>{sectionTitle}</MarkdownContent>
         </div>
       </div>
@@ -57,7 +57,7 @@ export default function SectionWrapper({ section, payload, answers, onAnswerChan
             )
           )
         ) : (
-          <p className="text-sm text-gray-600">{t('answer.section.noQuestions')}</p>
+          <p className="text-body text-gray-600">{t('answer.section.noQuestions')}</p>
         )}
       </div>
     </article>

@@ -28,14 +28,14 @@ function ImageContextValue({
   const raw = typeof value === 'string' ? value.trim() : '';
 
   if (!raw) {
-    return <p className="text-sm text-gray-700">{emptyText}</p>;
+    return <p className="text-body text-gray-700">{emptyText}</p>;
   }
 
   if (hasError) {
     return (
       <div className="space-y-1">
-        <p className="text-xs font-semibold uppercase tracking-wide text-red-600">{invalidText}</p>
-        <p className="wrap-break-word text-sm text-gray-700">{raw}</p>
+        <p className="t-overline text-red-600">{invalidText}</p>
+        <p className="wrap-break-word text-body text-gray-700">{raw}</p>
       </div>
     );
   }

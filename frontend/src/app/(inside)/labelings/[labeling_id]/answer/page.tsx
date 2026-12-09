@@ -267,12 +267,12 @@ export default function LabelingAnswerPage() {
   const HeaderBadges = (
     <div className="flex flex-1 flex-wrap items-center justify-end gap-3">
       {rowIndex !== null ? (
-        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-50">
+        <span className="rounded-full bg-white/10 px-3 py-1 text-caption font-medium text-blue-50">
           {t('answer.itemNumber', { number: rowIndex + 1 })}
         </span>
       ) : null}
       {totalSections > 0 ? (
-        <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-blue-50">
+        <span className="rounded-full bg-white/10 px-3 py-1 text-caption font-medium text-blue-50">
           {t('answer.sectionProgress', {
             current: currentSectionIdx + 1,
             total: totalSections,
@@ -289,10 +289,10 @@ export default function LabelingAnswerPage() {
   const MainPanel = (
     <section className="rounded-xl bg-white p-4 h-full overflow-y-auto ">
       {isLoading ? (
-        <p className="text-sm text-gray-600">{t('answer.loadingItem')}</p>
+        <p className="text-body text-gray-600">{t('answer.loadingItem')}</p>
       ) : orderedSections.length === 0 ? (
         // Empty state covers both completion and temporary lack of answerable items.
-        <div className="rounded-lg border border-dashed border-green-200 bg-green-50 px-4 py-6 text-center text-sm text-green-900 w-1/4 items-center mx-auto">
+        <div className="rounded-lg border border-dashed border-green-200 bg-green-50 px-4 py-6 text-center text-body text-green-900 w-1/4 items-center mx-auto">
           <div className="flex items-center justify-center gap-2">
             <span>✓</span>
             <span>{loadErrorCode === 'NO_LABELINGS_TO_ANSWER' ? t('answer.thankYou') : t('answer.noItemsNow')}</span>
@@ -342,7 +342,7 @@ export default function LabelingAnswerPage() {
 
       <InnerPageHeader onBack={() => router.push('/labelings')}>
         <div>
-          <h1 className="text-lg font-semibold leading-tight">
+          <h1 className="text-title-2">
             {labelingTitle || (isLoading ? t('answer.loadingLabeling') : t('answer.answerLabeling'))}
           </h1>
         </div>

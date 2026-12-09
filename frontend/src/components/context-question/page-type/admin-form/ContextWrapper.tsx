@@ -28,7 +28,7 @@ export default function ContextWrapper({ element, columns, t: tProp, onUpdate, o
     <GridItemCard index={1} className="mb-2">
       <div data-actions-anchor="true" data-section-element-id={element.id}>
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-blueberry-900">{t('labelings.create.context.title')}</h3>
+          <h3 className="text-title-4 text-blueberry-900">{t('labelings.create.context.title')}</h3>
           <div className="flex items-center gap-3">
             {onDuplicate ? (
               <button

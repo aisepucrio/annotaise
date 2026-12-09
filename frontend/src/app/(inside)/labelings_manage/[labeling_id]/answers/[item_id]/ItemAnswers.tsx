@@ -17,9 +17,9 @@ export default function ItemAnswers({ answerEntries, orderedSections, answersByQ
   let content: ReactNode;
 
   if (answerEntries.length === 0) {
-    content = <p className="text-sm text-gray-600">{t('labelings.create.answers.modal.answersEmpty')}</p>;
+    content = <p className="text-body text-gray-600">{t('labelings.create.answers.modal.answersEmpty')}</p>;
   } else if (orderedSections.length === 0) {
-    content = <p className="text-sm text-gray-600">{t('labelings.create.answers.modal.structureMissing')}</p>;
+    content = <p className="text-body text-gray-600">{t('labelings.create.answers.modal.structureMissing')}</p>;
   } else {
     content = (
       <div className="space-y-5">
