@@ -47,7 +47,7 @@ function DependencyEditor({ labelingId, dependencies, onClose }: DependencyEdito
   const isSaving = createMutation.isPending;
   const excludedIds = new Set(dependencies.map((row) => row.depends_on));
   const options = candidates.items.filter((row) => row.id !== labelingId && !excludedIds.has(row.id));
-  const selectionIsValid = selectedId !== null && selectedId !== labelingId && !excludedIds.has(selectedId);
+  const selectionIsValid = options.some((row) => row.id === selectedId);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
