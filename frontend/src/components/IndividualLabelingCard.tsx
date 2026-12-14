@@ -136,7 +136,7 @@ export default function IndividualLabelingCard({
         />
 
         {locked && (
-          <p className="text-sm text-gray-500 leading-tight">{t('labelings.locked.tooltip')}</p>
+          <p className="text-body text-gray-500">{t('labelings.locked.tooltip')}</p>
         )}
 
         <div className="flex items-center justify-center mt-2">{actionButton}</div>
