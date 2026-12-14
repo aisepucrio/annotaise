@@ -773,7 +773,6 @@ class ExportRankingAnswerTest(TestCase):
         )
         section = LabelingSection.objects.create(
             labeling=self.labeling,
-            form_type=LabelingSection.FormType.MAIN,
             title="Avaliação",
             order=1,
         )
