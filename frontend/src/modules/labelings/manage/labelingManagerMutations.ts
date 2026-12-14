@@ -18,7 +18,7 @@ export function useCreateDependencyMutation(labelingId: number) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (dependsOn: number) => createLabelingDependency({ labeling: labelingId, depends_on: dependsOn }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['labelings', labelingId, 'dependencies'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['labelings'] }),
   });
 }
 
@@ -26,7 +26,7 @@ export function useDeleteDependencyMutation(labelingId: number) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: deleteLabelingDependency,
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['labelings', labelingId, 'dependencies'] }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['labelings'] }),
   });
 }
 
