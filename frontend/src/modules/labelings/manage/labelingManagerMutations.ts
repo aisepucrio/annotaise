@@ -22,7 +22,7 @@ export function useCreateDependencyMutation(labelingId: number) {
   });
 }
 
-export function useDeleteDependencyMutation(labelingId: number) {
+export function useDeleteDependencyMutation() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: deleteLabelingDependency,

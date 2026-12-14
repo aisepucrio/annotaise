@@ -129,7 +129,7 @@ export default function OptionsPage() {
   const labelingId = Number(params.labeling_id);
   const { t } = useTranslations();
   const query = useLabelingDependenciesQuery(labelingId);
-  const deleteMutation = useDeleteDependencyMutation(labelingId);
+  const deleteMutation = useDeleteDependencyMutation();
   const [adding, setAdding] = useState(false);
   const [deleting, setDeleting] = useState<LabelingDependency | null>(null);
   const dependencies = query.data ?? [];
