@@ -86,7 +86,7 @@ export default function LabelingsPage() {
                 onClick={() => handleOpenLabeling(l.id)}
                 variant="normal"
                 disabled={l.blocked_by_dependencies}
-                ariaLabel={t('labelings.action.answerAria')}
+                ariaLabel={t(l.blocked_by_dependencies ? 'labelings.locked.tooltip' : 'labelings.action.answerAria')}
               >
                 {l.blocked_by_dependencies ? t('labelings.locked.action') : t('labelings.action.answer')}
               </Button>
