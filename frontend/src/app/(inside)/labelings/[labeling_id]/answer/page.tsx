@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
-import { Send, Info } from 'lucide-react';
+import { Send, Info, Lock } from 'lucide-react';
 import { toast } from 'sonner';
 
 import {
@@ -290,6 +290,11 @@ export default function LabelingAnswerPage() {
     <section className="rounded-xl bg-white p-4 h-full overflow-y-auto ">
       {isLoading ? (
         <p className="text-sm text-gray-600">{t('answer.loadingItem')}</p>
+      ) : loadErrorCode === 'UNFINISHED_DEPENDENCIES' ? (
+        <div className="mx-auto flex w-fit items-center gap-2 rounded-lg border border-dashed border-metal-200 bg-metal-50 px-4 py-6 text-body text-metal-700">
+          <Lock size={18} strokeWidth={1.75} aria-hidden />
+          <span>{t('labelings.locked.tooltip')}</span>
+        </div>
       ) : orderedSections.length === 0 ? (
         // Empty state covers both completion and temporary lack of answerable items.
         <div className="rounded-lg border border-dashed border-green-200 bg-green-50 px-4 py-6 text-center text-sm text-green-900 w-1/4 items-center mx-auto">
