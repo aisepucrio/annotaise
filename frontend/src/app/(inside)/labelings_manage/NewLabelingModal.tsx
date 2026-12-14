@@ -344,11 +344,6 @@ export default function NewLabelingModal({ open, onClose, onConfirm, defaultProj
           step: 'anotadores',
         });
       }
-      rows.push({
-        label: t('labelings.upload.backgroundFormLabel'),
-        value: yesNo(draft.payload.has_background_form ?? false),
-        step: 'anotadores',
-      });
     }
 
     if (showGroups && groupRows.length > 0) {
