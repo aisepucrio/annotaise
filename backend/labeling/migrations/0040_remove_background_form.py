@@ -15,7 +15,7 @@ def delete_background_sections(apps, schema_editor):
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('labeling', '0039_alter_labeling_project_alter_labelingmembership_role'),
+        ('labeling', '0040_alter_labelingelement_question_type'),
     ]
 
     operations = [
