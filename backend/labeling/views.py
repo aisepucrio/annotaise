@@ -444,6 +444,9 @@ class CreateReadLabelingStructureView(APIView):
     @transaction.atomic # so a failure mid-write doesn't delete what already existed
     def put(self, request, labeling_id):
         labeling = get_object_or_404(Labeling, id=labeling_id)
+        # Tabs on the old bundle would overwrite the main form; drop after one release.
+        if request.query_params.get("form_type", "main") != "main":
+            raise ValidationError({"detail": "O formulário background foi removido.", "code": "BACKGROUND_DISABLED"})
         perm = CanEditLabelingPermission()
         if not perm.can_edit_labeling(request.user, labeling_id):
             raise PermissionDenied(detail=perm.message)
