@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useImperativeHandle, forwardRef, useRe
 import { useParams } from 'next/navigation';
 import { toast } from 'sonner';
 import { useTranslations } from '@/i18n/use-translations';
-import { useLabelingStructureQuery } from '@/modules/labelings/manage/labelingManagerQueries';
+import { useLabelingHeaderQuery, useLabelingStructureQuery } from '@/modules/labelings/manage/labelingManagerQueries';
 import { useSaveLabelingStructureMutation } from '@/modules/labelings/manage/labelingManagerMutations';
 import { getApiErrorMessage } from '@/lib/getApiErrorMessage';
 import { AdminFormBuilder, normalizeAdminSections, sanitizeAdminSectionsForSave } from '@/components/context-question';
@@ -28,6 +28,8 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId }, ref) =>
   const { t } = useTranslations();
   const [sections, setSections] = useState<LabelingStructureSection[]>([]);
 
+  const headerQuery = useLabelingHeaderQuery(labelingId);
+  const allowContext = !headerQuery.data?.labeling?.form_mode; // form-only labelings have no CSV columns to bind a context to
   const structureQuery = useLabelingStructureQuery(labelingId);
   const saveMutation = useSaveLabelingStructureMutation();
 
@@ -51,9 +53,9 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId }, ref) =>
       return;
     }
 
-    setSections(normalizeAdminSections(structureQuery.data.structure, { allowContext: true, t }));
+    setSections(normalizeAdminSections(structureQuery.data.structure, { allowContext, t }));
     loadedSnapshotRef.current = snapshotKey;
-  }, [structureQuery.data?.structure, structureQuery.dataUpdatedAt, t]);
+  }, [allowContext, structureQuery.data?.structure, structureQuery.dataUpdatedAt, t]);
 
   const columns = structureQuery.data?.columns ?? [];
 
@@ -174,7 +176,7 @@ const FormTab = forwardRef<FormTabHandle, FormTabProps>(({ labelingId }, ref) =>
         <AdminFormBuilder
           sections={sections}
           columns={columns}
-          allowContext
+          allowContext={allowContext}
           onChange={handleSectionsChange}
         />
       </div>
