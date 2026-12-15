@@ -1,4 +1,5 @@
 from django.db import models
+from django.db.models import Q
 from django.utils import timezone
 from django.conf import settings
 from django.core.exceptions import ValidationError
@@ -75,6 +76,11 @@ class CodingMembership(models.Model):
         return f"CodingMembership(session={self.session}, user={self.user}, role={self.role})"
 
 class CodingItem(models.Model):
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["session", "position"], name="uniq_position_per_session"),
+        ]
+
     session = models.ForeignKey(
         CodingSession, on_delete=models.PROTECT, related_name="items"
     )
@@ -99,6 +105,11 @@ class CodingRound(models.Model):
     class Status(models.TextChoices):
         OPEN = "open", "Aberta"
         CLOSED = "closed", "Fechada"
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["session", "number"], name="uniq_round_number_per_session"),
+        ]
 
     session = models.ForeignKey(
         CodingSession, on_delete=models.PROTECT, related_name="rounds"
@@ -162,7 +173,12 @@ class Coding(models.Model):
         ACCEPTED = "accepted", "Aceita"
         SUGGESTED = "suggested", "Sugerida"
         REJECTED = "rejected", "Rejeitada"
-
+        
+    class Meta:
+        constraints = [
+            models.CheckConstraint(Q(start_offset__isnull=True) | Q(start_offset__isnull=False), 
+            name="coding_offsets_both_null_or_not_null"),
+        ]
     session = models.ForeignKey(
         CodingSession, on_delete=models.PROTECT
     )
